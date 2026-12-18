@@ -21,7 +21,7 @@ jobs:
           DIYANET_EMAIL: ${{ secrets.DIYANET_EMAIL }}
           DIYANET_PASSWORD: ${{ secrets.DIYANET_PASSWORD }}
           OUT_DIR: data
-        run: python fetch_diyanet.py
+        run: python fetch_site.py
       - name: Değişiklik varsa kaydet
         run: |
           git config user.name "vakit-robotu"
