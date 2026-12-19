@@ -52,7 +52,7 @@ async function doSchedule(jobs) {
   }
   await Notifications.cancelAllScheduledNotificationsAsync();
   const now = Date.now();
-  for (const j of (jobs || []).filter((x) => x.at > now).slice(0, 60)) {
+  for (const j of (jobs || []).filter((x) => x.at > now).slice(0, Platform.OS === 'ios' ? 60 : 200)) {
     await Notifications.scheduleNotificationAsync({
       identifier: j.id,
       content: { title: j.title, body: j.body, sound: 'default' },
@@ -112,6 +112,8 @@ function Shell() {
         source={{ html: HTML, baseUrl: BASE }}
         originWhitelist={['*']}
         javaScriptEnabled
+        mediaPlaybackRequiresUserAction={false}
+        allowsInlineMediaPlayback
         domStorageEnabled
         geolocationEnabled
         setSupportMultipleWindows
