@@ -1,0 +1,42 @@
+name: Salat APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: mihrap
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mihrap/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Paketleri kur
+        run: npm ci
+      - name: Android projesini olustur
+        run: npx expo prebuild --platform android --no-install
+        env:
+          CI: "1"
+          EXPO_OFFLINE: "1"
+      - name: APK derle
+        run: ./gradlew assembleRelease --no-daemon
+        working-directory: mihrap/android
+      - name: APK dosyasini yayinla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk Salat.apk
+          gh release create "apk-${{ github.run_number }}" Salat.apk --repo "$GITHUB_REPOSITORY" --title "Salat APK ${{ github.run_number }}" --notes "Telefona kurulabilir deneme surumu."

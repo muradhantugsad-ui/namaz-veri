@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Salât",
+    "slug": "salat",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": { "backgroundColor": "#07100C" },
+    "android": {
+      "package": "com.salat.namaz",
+      "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#07100C" },
+      "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION", "POST_NOTIFICATIONS", "SCHEDULE_EXACT_ALARM"]
+    },
+    "ios": {
+      "bundleIdentifier": "com.salat.namaz",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Konumunu namaz vakitlerini ve kıble yönünü hesaplamak için kullanırız."
+      }
+    },
+    "plugins": [
+      ["expo-location", { "locationWhenInUsePermission": "Konumunu namaz vakitlerini ve kıble yönünü hesaplamak için kullanırız." }],
+      "expo-notifications"
+    ]
+  }
+}
