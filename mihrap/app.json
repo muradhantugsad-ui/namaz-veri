@@ -35,7 +35,14 @@
           "locationWhenInUsePermission": "Konumunu namaz vakitlerini ve kıble yönünü hesaplamak için kullanırız."
         }
       ],
-      "expo-notifications",
+      [
+        "expo-notifications",
+        {
+          "sounds": [
+            "./assets/sounds/vakit.wav"
+          ]
+        }
+      ],
       [
         "react-native-android-widget",
         {

@@ -53,15 +53,22 @@ async function doSchedule(jobs) {
   if (status !== 'granted') status = (await Notifications.requestPermissionsAsync()).status;
   if (status !== 'granted') return;
   if (Platform.OS === 'android') {
-    await Notifications.setNotificationChannelAsync('default', { name: 'Namaz', importance: Notifications.AndroidImportance.HIGH });
+    await Notifications.setNotificationChannelAsync('vakit2', {
+      name: 'Namaz vakitleri',
+      importance: Notifications.AndroidImportance.MAX,
+      sound: 'vakit.wav',
+      vibrationPattern: [0, 400, 200, 400],
+      audioAttributes: { usage: Notifications.AndroidAudioUsage.NOTIFICATION, contentType: Notifications.AndroidAudioContentType.SONIFICATION },
+      lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
+    });
   }
   await Notifications.cancelAllScheduledNotificationsAsync();
   const now = Date.now();
   for (const j of (jobs || []).filter((x) => x.at > now).slice(0, Platform.OS === 'ios' ? 60 : 200)) {
     await Notifications.scheduleNotificationAsync({
       identifier: j.id,
-      content: { title: j.title, body: j.body, sound: 'default' },
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(j.at), channelId: 'default' },
+      content: { title: j.title, body: j.body, sound: 'vakit.wav' },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(j.at), channelId: 'vakit2' },
     }).catch(() => {});
   }
 }
