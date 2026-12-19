@@ -11,6 +11,8 @@ import * as Sharing from 'expo-sharing';
 
 const HTML = require('./assets/salat-web.js');
 const BASE = 'https://salat.local/';
+// Kaynak her çizimde aynı nesne olmalı: yeni nesne sayfayı yeniden yükler ve anasayfaya atar
+const SOURCE = { html: HTML, baseUrl: BASE };
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -20,6 +22,7 @@ Notifications.setNotificationHandler({
 
 // Sayfaya verilen kodlar: titreşim ve paylaşma telefonun kendi araçlarına gider
 const INJECT = `(function(){
+  window.__APP=1;
   var RN=window.ReactNativeWebView;
   function post(m){RN.postMessage(JSON.stringify(m))}
   navigator.vibrate=function(p){post({type:'vib',p:p});return true};
@@ -73,6 +76,13 @@ function Shell() {
   const web = useRef(null);
   const canBack = useRef(false);
   const [bg, setBg] = useState('#04140E');
+  const insRef = useRef({ t: 0, b: 0 });
+  const setIns = () => {
+    const { t, b } = insRef.current;
+    if (web.current) web.current.injectJavaScript("(function(){var s=document.documentElement.style;s.setProperty('--sat','" + Math.round(t) + "px');s.setProperty('--sab','" + Math.round(b) + "px')})();true;");
+  };
+  insRef.current = { t: insets.top, b: insets.bottom };
+  useEffect(() => { setIns(); }, [insets.top, insets.bottom]);
 
   useEffect(() => {
     Location.requestForegroundPermissionsAsync().catch(() => {});
@@ -104,12 +114,12 @@ function Shell() {
 
   const light = lum(bg) > 0.6;
   return (
-    <View style={{ flex: 1, backgroundColor: bg, paddingTop: insets.top, paddingBottom: insets.bottom }}>
+    <View style={{ flex: 1, backgroundColor: bg }}>
       <StatusBar barStyle={light ? 'dark-content' : 'light-content'} backgroundColor="transparent" translucent />
       <WebView
         ref={web}
         style={{ flex: 1, backgroundColor: bg }}
-        source={{ html: HTML, baseUrl: BASE }}
+        source={SOURCE}
         originWhitelist={['*']}
         javaScriptEnabled
         mediaPlaybackRequiresUserAction={false}
@@ -121,10 +131,12 @@ function Shell() {
         overScrollMode="never"
         textZoom={100}
         injectedJavaScriptBeforeContentLoaded={INJECT}
+        onLoadEnd={setIns}
         onMessage={onMessage}
         onNavigationStateChange={(n) => { canBack.current = !!n.canGoBack; }}
         onShouldStartLoadWithRequest={(r) => {
-          if (r.url === 'about:blank' || r.url.startsWith(BASE)) return true;
+          const u = (r.url || '').split('#')[0];
+          if (u === 'about:blank' || u === '' || r.url.startsWith(BASE) || u.startsWith('data:')) return true;
           Linking.openURL(r.url).catch(() => {});
           return false;
         }}
