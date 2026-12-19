@@ -62,6 +62,10 @@
               "resizeMode": "horizontal|vertical",
               "updatePeriodMillis": 1800000
             }
+          ],
+          "fonts": [
+            "./assets/fonts/CinzelDecorative_700Bold.ttf",
+            "./assets/fonts/Marcellus_400Regular.ttf"
           ]
         }
       ]
