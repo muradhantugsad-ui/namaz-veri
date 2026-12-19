@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   View, Text, FlatList, ScrollView, TouchableOpacity, ActivityIndicator,
-  StyleSheet, Platform, SafeAreaView, StatusBar, Switch, Vibration, Linking, BackHandler, Modal, Animated, TextInput, ImageBackground, Share, useColorScheme, PanResponder, Easing,
+  StyleSheet, Platform, StatusBar, Switch, Vibration, Linking, BackHandler, Modal, Animated, TextInput, ImageBackground, Share, useColorScheme, PanResponder, Easing,
 } from 'react-native';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Location from 'expo-location';
 import { useFonts } from 'expo-font';
 import * as Notifications from 'expo-notifications';
@@ -55,6 +56,15 @@ const KAABA = { lat: 21.4225, lon: 39.8262 };
 const MEAL = 'tr.diyanet'; // YAYINLAMADAN ÖNCE meal lisansını kontrol et
 const API = 'https://api.alquran.cloud/v1';
 const PRAYERS = [['Fajr', 'Sabah'], ['Sunrise', 'Güneş'], ['Dhuhr', 'Öğle'], ['Asr', 'İkindi'], ['Maghrib', 'Akşam'], ['Isha', 'Yatsı']];
+const TILE_ICON = { Fajr: '🌙', Sunrise: '🌅', Dhuhr: '☀️', Asr: '🌤️', Maghrib: '🌇', Isha: '🌌' };
+const HADIS = [
+  ['Ameller niyetlere göredir.', 'Buhârî, Müslim'],
+  ['Kolaylaştırın, zorlaştırmayın; müjdeleyin, nefret ettirmeyin.', 'Buhârî, Müslim'],
+  ['Sizden biriniz, kendisi için istediğini kardeşi için de istemedikçe iman etmiş olmaz.', 'Buhârî, Müslim'],
+  ['Müslüman, elinden ve dilinden diğer Müslümanların emin olduğu kimsedir.', 'Buhârî, Müslim'],
+  ['Güzel söz sadakadır.', 'Buhârî, Müslim'],
+  ['Temizlik imanın yarısıdır.', 'Müslim'],
+];
 const FIVE = PRAYERS.filter((p) => p[0] !== 'Sunrise');
 const AYAH_SLOTS = { a10: 10, a14: 14, a19: 19, a21: 21 };
 const NOTIF_LIST = [
@@ -337,6 +347,8 @@ function Vakitler({ info, ayah, place, prefs, goTo }) {
       }
     }
   }
+  const doneToday = (done[day.toDateString()] || []);
+  const dueList = FIVE.filter(([k]) => atTime(now, times[k]) <= now && !doneToday.includes(k));
   const markDone = (k, dayDate) => { const key = dayDate.toDateString(); setDone({ ...done, [key]: [...(done[key] || []), k] }); cancelWarn(k); };
   return (
     <ScrollView>
@@ -366,13 +378,45 @@ function Vakitler({ info, ayah, place, prefs, goTo }) {
             <Text style={s.ramN}>{ramCard[2]}</Text>
           </TouchableOpacity>
         )}
-        {PRAYERS.map(([k, l], i) => (
-          <FadeIn key={k} delay={320 + i * 70} y={10}>
-            <View style={[s.row, next && next[0] === k && { borderColor: C.ac, borderWidth: 2 }]}>
-              <Text style={s.rowL}>{l}</Text><Text style={s.rowR}>{times[k]}</Text>
+        <FadeIn delay={300} y={10}>
+          <View style={s.glass}>
+            <View style={s.glassHead}>
+              <Text style={s.glassT}>NAMAZ VAKİTLERİ</Text>
+              <Text style={s.mute}>{info.src === 'diyanet' ? 'Diyanet' : 'Hesap'}</Text>
             </View>
-          </FadeIn>
-        ))}
+            <View style={s.tiles}>
+              {PRAYERS.map(([k, l]) => {
+                const on = next && next[0] === k;
+                return (
+                  <View key={k} style={[s.tile, on && { borderColor: C.gold, borderWidth: 2 }]}>
+                    <Text style={{ fontSize: 22 }}>{TILE_ICON[k]}</Text>
+                    <Text style={[s.tileN, on && { color: C.gold }]}>{l}</Text>
+                    <Text style={s.tileT}>{times[k]}</Text>
+                  </View>
+                );
+              })}
+            </View>
+          </View>
+        </FadeIn>
+        <FadeIn delay={380} y={10}>
+          <View style={s.duaRow}>
+            <TouchableOpacity style={s.duaBtn} onPress={() => goTo('daha', 'dua', 'vakit')}><Text style={s.duaT}>🤲  Günün Duası</Text></TouchableOpacity>
+            <TouchableOpacity style={s.duaBtn} onPress={() => goTo('daha', 'hadis', 'vakit')}><Text style={s.duaT}>📜  Günün Hadisi</Text></TouchableOpacity>
+          </View>
+        </FadeIn>
+        <FadeIn delay={440} y={10}>
+          <View style={s.glass}>
+            <View style={s.glassHead}>
+              <Text style={s.glassT}>NAMAZLARIM</Text>
+              <TouchableOpacity onPress={() => goTo('takip')}><Text style={s.place}>Tümü ›</Text></TouchableOpacity>
+            </View>
+            <View style={s.barBg}><View style={[s.barFill, { width: `${Math.min(100, (doneToday.length / 5) * 100)}%` }]} /></View>
+            <Text style={s.mute}>Bugün {doneToday.length}/5 namaz</Text>
+            <View style={{ height: 8 }} />
+            {dueList.map(([k, l]) => <VanishRow key={k} label={l} onDone={() => markDone(k, day)} />)}
+            {!dueList.length && <Text style={s.note}>{doneToday.length === 5 ? 'Bugünkü namazlarını tamamladın. Allah kabul etsin 🤲' : 'Vakti gelen namaz burada görünür.'}</Text>}
+          </View>
+        </FadeIn>
         <Text style={[s.note, { fontSize: 12 }]}>{info.src === 'diyanet' ? 'Kaynak: Diyanet İşleri Başkanlığı' : 'Kaynak: yaklaşık hesap (Diyanet verisi indirilemedi)'}</Text>
       </View>
     </ScrollView>
@@ -1026,7 +1070,7 @@ function Daha({ prefs, setPrefs, notifOk, coords, place, setPlace, sub, setSub, 
   return (
     <ScrollView contentContainerStyle={{ padding: 20 }}>
       <View style={s.tools}>
-        {[['bildirim', 'Bildirim'], ['tema', 'Tema'], ['konum', 'Konum'], ['ramazan', 'Ramazan'], ['rapor', 'Rapor ve rozet'], ['zikir', 'Zikirmatik'], ['dua', 'Dualar'], ['cami', 'Camiler']].map(([k, l]) => (
+        {[['bildirim', 'Bildirim'], ['tema', 'Tema'], ['konum', 'Konum'], ['ramazan', 'Ramazan'], ['rapor', 'Rapor ve rozet'], ['zikir', 'Zikirmatik'], ['dua', 'Dualar'], ['hadis', 'Hadisler'], ['cami', 'Camiler']].map(([k, l]) => (
           <TouchableOpacity key={k} style={[s.chip, sub === k && s.chipOn]} onPress={() => setSub(k)}>
             <Text style={[s.chipT, sub === k && { color: C.onac }]}>{l}</Text>
           </TouchableOpacity>
@@ -1091,6 +1135,16 @@ function Daha({ prefs, setPrefs, notifOk, coords, place, setPlace, sub, setSub, 
           </TouchableOpacity>
         </View>
       )}
+      {sub === 'hadis' && HADIS.map(([h, k], i) => {
+        const bugun = i === Math.floor(Date.now() / 864e5) % HADIS.length;
+        return (
+          <View key={h} style={[s.card, bugun && { borderColor: C.gold, borderWidth: 2 }]}>
+            {bugun && <Text style={s.mute}>Günün hadisi</Text>}
+            <Text style={[s.rowL, { marginTop: 4 }]}>{h}</Text>
+            <Text style={s.meal}>{k}</Text>
+          </View>
+        );
+      })}
       {sub === 'dua' && DUAS.map(([t, tr, m]) => (
         <View key={t} style={s.card}>
           <Text style={s.rowR}>{t}</Text>
@@ -1136,7 +1190,7 @@ function ReviewPrompt() {
 }
 
 // ---------- Uygulama ----------
-export default function App() {
+function AppInner() {
   const [fontsOk, fontErr] = useFonts(FONTS);
   const [tab, setTab] = useState('vakit');
   const [dahaSub, setDahaSub] = useState('bildirim');
@@ -1228,10 +1282,11 @@ export default function App() {
 
   const goTo = (t2, sub, from) => { if (sub) setDahaSub(sub); setDahaFrom(from || null); setTab(t2); };
   const active = tab === 'kible' || tab === 'takip' ? 'kesfet' : (tab === 'daha' && dahaFrom) ? dahaFrom : tab;
+  const insets = useSafeAreaInsets();
   const tabs = [['vakit', 'Ana Sayfa', '🏠'], ['kesfet', 'Keşfet', '🧭'], ['kuran', 'Kur’an', '📖'], ['daha', 'Daha Fazla', '☰']];
   if (!fontsOk && !fontErr) return <View style={{ flex: 1, backgroundColor: C.bg }} />;
   return (
-    <SafeAreaView style={s.root}>
+    <View style={[s.root, { paddingTop: insets.top }]}>
       <StatusBar barStyle={C.sb} />
       <FadeIn key={tab} y={8} dur={260} style={{ flex: 1 }}>
         {tab === 'vakit' ? (err && !info ? <Center><Text style={s.note}>{err}</Text>
@@ -1244,7 +1299,7 @@ export default function App() {
                   : <Daha prefs={prefs} setPrefs={setPrefs} notifOk={notifOk} coords={coords} place={place} setPlace={setPlace} sub={dahaSub} setSub={setDahaSub} autoLoc={autoLoc} tema={tema} setTema={setTema} />}
       </FadeIn>
       <ReviewPrompt />
-      <View style={s.bar}>
+      <View style={[s.bar, { paddingBottom: Math.max(insets.bottom, 8) }]}>
         {tabs.map(([k, l, e]) => (
           <TouchableOpacity key={k} style={s.tab} onPress={() => goTo(k)}>
             <Text style={{ fontSize: 18, opacity: active === k ? 1 : 0.55 }}>{e}</Text>
@@ -1252,8 +1307,12 @@ export default function App() {
           </TouchableOpacity>
         ))}
       </View>
-    </SafeAreaView>
+    </View>
   );
+}
+
+export default function App() {
+  return <SafeAreaProvider><AppInner /></SafeAreaProvider>;
 }
 
 const mkS = (C) => StyleSheet.create({
@@ -1262,11 +1321,11 @@ const mkS = (C) => StyleSheet.create({
   h1: { color: C.gold, fontSize: 21, marginBottom: 8, letterSpacing: 2, fontFamily: 'Marcellus' },
   hero: { backgroundColor: C.hero, borderColor: C.gold, borderWidth: 1, borderRadius: 18, padding: 20, alignItems: 'center', marginBottom: 14 },
   heroT: { color: C.text, fontSize: 17 },
-  big: { color: C.gold, fontSize: 50, fontFamily: 'Cinzel' },
+  big: { color: C.gold, fontSize: 50, fontFamily: 'Marcellus' },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: C.card, borderColor: C.ln, borderWidth: 1, padding: 14, borderRadius: 12, marginBottom: 8 },
   card: { backgroundColor: C.card, borderColor: C.ln, borderWidth: 1, padding: 16, borderRadius: 12, marginBottom: 10 },
   rowL: { color: C.text, fontSize: 17 },
-  rowR: { color: C.gold, fontSize: 17, fontFamily: 'Cinzel' },
+  rowR: { color: C.gold, fontSize: 17, fontFamily: 'Marcellus' },
   mute: { color: C.mute, fontSize: 14 },
   note: { color: C.mute, fontSize: 14, textAlign: 'center', marginTop: 12, lineHeight: 20 },
   barBg: { height: 10, backgroundColor: C.ln, borderRadius: 6, overflow: 'hidden', marginBottom: 8 },
@@ -1319,5 +1378,15 @@ const mkS = (C) => StyleSheet.create({
   badge: { width: '48%', backgroundColor: C.card, borderColor: C.ln, borderWidth: 1, borderRadius: 14, padding: 12, marginBottom: 10, alignItems: 'center' },
   bar: { flexDirection: 'row', backgroundColor: C.card, borderTopColor: C.ln, borderTopWidth: 1 },
   tab: { flex: 1, alignItems: 'center', paddingVertical: 14 },
+  glass: { backgroundColor: C.card, borderColor: C.ln, borderWidth: 1, borderRadius: 18, padding: 14, marginBottom: 12 },
+  glassHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 },
+  glassT: { color: C.gold, fontSize: 13, letterSpacing: 2.5 },
+  tiles: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
+  tile: { width: '31.5%', alignItems: 'center', paddingVertical: 10, marginBottom: 8, borderRadius: 14, borderWidth: 1, borderColor: C.ln },
+  tileN: { color: C.text, fontSize: 13, marginTop: 2 },
+  tileT: { color: C.gold, fontSize: 18, fontFamily: 'Marcellus', marginTop: 2 },
+  duaRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 12 },
+  duaBtn: { width: '48.5%', alignItems: 'center', paddingVertical: 14, borderRadius: 14, borderWidth: 1, borderColor: C.gold, backgroundColor: C.card },
+  duaT: { color: C.gold, fontSize: 14 },
   tabT: { color: C.mute, fontSize: 12 },
 });
