@@ -7,13 +7,13 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
     "splash": {
-      "backgroundColor": "#07100C"
+      "backgroundColor": "#04180F"
     },
     "android": {
       "package": "com.salat.namaz",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#07100C"
+        "backgroundColor": "#04180F"
       },
       "permissions": [
         "ACCESS_COARSE_LOCATION",
