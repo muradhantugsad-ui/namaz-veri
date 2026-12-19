@@ -35,7 +35,36 @@
           "locationWhenInUsePermission": "Konumunu namaz vakitlerini ve kıble yönünü hesaplamak için kullanırız."
         }
       ],
-      "expo-notifications"
+      "expo-notifications",
+      [
+        "react-native-android-widget",
+        {
+          "widgets": [
+            {
+              "name": "Vakit",
+              "label": "Salât · Namaz vakitleri",
+              "description": "Sıradaki namaz vakti ve kalan süre",
+              "minWidth": "250dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "Ayet",
+              "label": "Salât · Günün ayeti",
+              "description": "Günün ayeti ve meali",
+              "minWidth": "250dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "updatePeriodMillis": 1800000
+            }
+          ]
+        }
+      ]
     ]
   }
 }

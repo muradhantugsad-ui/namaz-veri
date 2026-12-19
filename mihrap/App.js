@@ -8,6 +8,7 @@ import * as Notifications from 'expo-notifications';
 import * as Location from 'expo-location';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
+import { saveAndRefresh } from './widgets/handler';
 
 const HTML = require('./assets/salat-web.js');
 const BASE = 'https://salat.local/';
@@ -89,6 +90,7 @@ function Shell() {
   const onMessage = async (e) => {
     let m; try { m = JSON.parse(e.nativeEvent.data); } catch (x) { return; }
     if (m.type === 'jobs') schedule(m.jobs);
+    else if (m.type === 'wd') saveAndRefresh(m);
     else if (m.type === 'bg') { if (m.bg) setBg(m.bg); }
     else if (m.type === 'vib') { try { Vibration.vibrate(m.p || 15); } catch (x) {} }
     else if (m.type === 'shareText') { try { await Share.share({ message: m.text }); } catch (x) {} }
