@@ -88,8 +88,9 @@ function Shell() {
   useEffect(() => {
     Location.requestForegroundPermissionsAsync().catch(() => {});
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (canBack.current && web.current) { web.current.goBack(); return true; }
-      return false; // ana sayfadayken uygulama kapanır
+      // Gezinmeyi sayfa yönetir: geri yığını boşsa sayfa 'exit' mesajı yollar
+      if (web.current) { web.current.injectJavaScript('window.__back&&window.__back();true;'); return true; }
+      return false;
     });
     const st = AppState.addEventListener('change', (s) => {
       if (s === 'active' && web.current) web.current.injectJavaScript('window.__sync&&window.__sync();true;');
@@ -101,6 +102,7 @@ function Shell() {
     let m; try { m = JSON.parse(e.nativeEvent.data); } catch (x) { return; }
     if (m.type === 'jobs') schedule(m.jobs);
     else if (m.type === 'wd') saveAndRefresh(m);
+    else if (m.type === 'exit') { BackHandler.exitApp(); }
     else if (m.type === 'bg') { if (m.bg) setBg(m.bg); }
     else if (m.type === 'vib') { try { Vibration.vibrate(m.p || 15); } catch (x) {} }
     else if (m.type === 'shareText') { try { await Share.share({ message: m.text }); } catch (x) {} }
