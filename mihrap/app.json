@@ -49,23 +49,12 @@
           "widgets": [
             {
               "name": "Vakit",
-              "label": "Salât · Namaz vakitleri",
-              "description": "Sıradaki namaz vakti ve kalan süre",
+              "label": "Salât · Vakitler ve günün ayeti",
+              "description": "Namaz vakitleri, kalan süre ve günün ayeti. Rengi uygulamanın temasına uyar.",
               "minWidth": "250dp",
-              "minHeight": "110dp",
+              "minHeight": "180dp",
               "targetCellWidth": 4,
-              "targetCellHeight": 2,
-              "resizeMode": "horizontal|vertical",
-              "updatePeriodMillis": 1800000
-            },
-            {
-              "name": "Ayet",
-              "label": "Salât · Günün ayeti",
-              "description": "Günün ayeti ve meali",
-              "minWidth": "250dp",
-              "minHeight": "110dp",
-              "targetCellWidth": 4,
-              "targetCellHeight": 2,
+              "targetCellHeight": 3,
               "resizeMode": "horizontal|vertical",
               "updatePeriodMillis": 1800000
             }
