@@ -1,9 +1,3 @@
-Başladı: 2026-12-19T00:50:44+03:00
-Yer listesi indiriliyor...
-GetRegList(country) ilk 600: {"Result":null,"CountryList":null,"StateList":[{"ExtensionData":{},"SehirAdi":"ADANA","SehirAdiEn":"ADANA","SehirID":"500"},{"ExtensionData":{},"SehirAdi":"ADIYAMAN","SehirAdiEn":"ADIYAMAN","SehirID":"501"},{"ExtensionData":{},"SehirAdi":"AFYONKARAHİSAR","SehirAdiEn":"AFYONKARAHISAR","SehirID":"502"},{"ExtensionData":{},"SehirAdi":"AĞRI","SehirAdiEn":"AGRI","SehirID":"503"},{"ExtensionData":{},"SehirAdi":"AKSARAY","SehirAdiEn":"AKSARAY","SehirID":"504"},{"ExtensionData":{},"SehirAdi":"AMASYA","SehirAdiEn":"AMASYA","SehirID":"505"},{"ExtensionData":{},"SehirAdi":"ANKARA","SehirAdiEn":"ANKARA","
-GetRegList(state) ilk 600: {"Result":null,"CountryList":null,"StateList":null,"StateRegionList":[{"IlceUrl":"/tr-TR/9146/adana-icin-namaz-vakti","ExtensionData":{},"IlceAdi":"ADANA","IlceAdiEn":"ADANA","IlceID":"9146"},{"IlceUrl":"/tr-TR/9147/aladag-icin-namaz-vakti","ExtensionData":{},"IlceAdi":"ALADAĞ","IlceAdiEn":"ALADAG","IlceID":"9147"},{"IlceUrl":"/tr-TR/9148/ceyhan-icin-namaz-vakti","ExtensionData":{},"IlceAdi":"CEYHAN","IlceAdiEn":"CEYHAN","IlceID":"9148"},{"IlceUrl":"/tr-TR/9149/feke-icin-namaz-vakti","ExtensionData":{},"IlceAdi":"FEKE","IlceAdiEn":"FEKE","IlceID":"9149"},{"IlceUrl":"/tr-TR/9150/imamoglu-icin-n
-81 il, 869 ilçe kaydedildi.
-Toplam 869 ilçe, güncellenecek 869
-örnek ilçe 33292: 383 gün, ilk: {'2026-01-01': ['06:42', '08:13', '13:06', '15:29', '17:49', '19:14'], '2026-01-02': ['06:43', '08:13', '13:07', '15:29', '17:50', '19:15']}
-örnek ilçe 20089: 383 gün, ilk: {'2026-01-01': ['06:15', '07:40', '12:44', '15:17', '17:38', '18:58'], '2026-01-02': ['06:15', '07:40', '12:44', '15:18', '17:39', '18:58']}
-Bitti: 869 güncellendi, 0 başarısız, 869/869 ilçede veri var.
+Başladı: 2026-12-21T00:40:12+03:00
+Toplam 869 ilçe, güncellenecek 0
+Bitti: 0 güncellendi, 0 başarısız, 869/869 ilçede veri var.
