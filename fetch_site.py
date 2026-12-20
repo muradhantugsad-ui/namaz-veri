@@ -228,6 +228,10 @@ def stale(cid):
     if not st or not st.get("t"):
         return 10**6
     age = (today() - datetime.date.fromisoformat(st.get("fetched", "2000-01-01"))).days
+    # Veri 10 günden az kaldıysa yaşına bakmadan yenile
+    kisa = max(st["t"]) < (today() + datetime.timedelta(days=10)).isoformat()
+    if kisa:
+        return max(age, 1)
     return age if age >= REFRESH_DAYS else -1
 
 
@@ -262,7 +266,8 @@ def main():
         "ilce_toplam": len(cities), "dosyasi_olan": have, "bu_calismada_guncellenen": ok, "basarisiz": fail})
     P(f"Bitti: {ok} güncellendi, {fail} başarısız, {have}/{len(cities)} ilçede veri var.")
     save_probe()
-    if ok == 0:
+    # Güncellenecek ilçe yoksa hata değil: veri zaten güncel
+    if todo and ok == 0:
         sys.exit(1)
 
 
