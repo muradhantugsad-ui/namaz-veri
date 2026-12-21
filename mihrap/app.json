@@ -52,9 +52,9 @@
               "label": "Salât · Vakitler ve günün ayeti",
               "description": "Namaz vakitleri, kalan süre ve günün ayeti. Rengi uygulamanın temasına uyar.",
               "minWidth": "250dp",
-              "minHeight": "180dp",
+              "minHeight": "110dp",
               "targetCellWidth": 4,
-              "targetCellHeight": 3,
+              "targetCellHeight": 2,
               "resizeMode": "horizontal|vertical",
               "updatePeriodMillis": 1800000
             }
