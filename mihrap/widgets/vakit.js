@@ -1,7 +1,7 @@
 import React from 'react';
 import { FlexWidget, TextWidget } from 'react-native-android-widget';
 
-// Salât widget: namaz vakitleri + günün ayeti. Renkler uygulamanın seçili temasından gelir.
+// Muslim Plus widget: namaz vakitleri + günün ayeti. Renkler uygulamanın seçili temasından gelir.
 const SERIF = 'Marcellus_400Regular', DIGIT = 'CinzelDecorative_700Bold';
 const p2 = (n) => String(n).padStart(2, '0');
 const hm = (ms) => { const d = new Date(ms); return p2(d.getHours()) + ':' + p2(d.getMinutes()); };
@@ -45,7 +45,7 @@ export function VakitWidget({ data }) {
     return (
       <Frame P={P}>
         <FlexWidget style={{ ...FILL, justifyContent: 'center', alignItems: 'center' }}>
-          <TextWidget text="Salât" style={{ fontFamily: SERIF, fontSize: 24, color: P.gd }} />
+          <TextWidget text="Muslim Plus" style={{ fontFamily: SERIF, fontSize: 24, color: P.gd }} />
           <TextWidget text="Vakitler için uygulamayı bir kez aç" style={{ fontFamily: SERIF, fontSize: 12, color: P.mu }} />
         </FlexWidget>
       </Frame>
@@ -58,7 +58,7 @@ export function VakitWidget({ data }) {
         <FlexWidget style={{ width: 'match_parent', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
           <FlexWidget style={{ flexDirection: 'column' }}>
             <FlexWidget style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <TextWidget text="Salât" style={{ fontFamily: SERIF, fontSize: 13, color: P.gd }} />
+              <TextWidget text="Muslim Plus" style={{ fontFamily: SERIF, fontSize: 13, color: P.gd }} />
               <FlexWidget style={{ width: 10, height: 1, backgroundColor: P.line, marginHorizontal: 5 }} />
               <TextWidget text={name.toUpperCase() + ' VAKTİNE'} style={{ fontFamily: SERIF, fontSize: 10, color: P.mu, letterSpacing: 1.2 }} />
             </FlexWidget>

@@ -1,5 +1,5 @@
-// Salât: Namaz, Kur'an ve Kıble Bulucu
-// Arayüz: assets/salat-web.js (son Mihrap/Salât sayfası). Telefon tarafı: bildirim, konum, paylaşma, geri tuşu.
+// Muslim Plus: Namaz, Kur'an, Kıble Bulucu
+// Arayüz: assets/salat-web.js (son Mihrap/Muslim Plus sayfası). Telefon tarafı: bildirim, konum, paylaşma, geri tuşu.
 import React, { useEffect, useRef, useState } from 'react';
 import { View, BackHandler, Linking, Platform, StatusBar, Vibration, Share, AppState, Animated, Image, Text, ActivityIndicator, StyleSheet } from 'react-native';
 import { WebView } from 'react-native-webview';
@@ -172,7 +172,7 @@ function Shell() {
       {!gone && (
         <Animated.View pointerEvents={gone ? 'none' : 'auto'} style={[StyleSheet.absoluteFill, { backgroundColor: '#04180F', opacity: fade, alignItems: 'center', justifyContent: 'center' }]}>
           <Image source={require('./assets/icon.png')} style={{ width: 120, height: 120, borderRadius: 28 }} />
-          <Text style={{ marginTop: 18, fontSize: 30, color: '#E7C36A', letterSpacing: 1 }}>Salât</Text>
+          <Text style={{ marginTop: 18, fontSize: 30, color: '#E7C36A', letterSpacing: 1 }}>Muslim Plus</Text>
           <Text style={{ marginTop: 4, fontSize: 12, color: '#9FB5A8', letterSpacing: 3 }}>NAMAZ · KUR'AN · KIBLE</Text>
           <ActivityIndicator color="#E7C36A" style={{ marginTop: 28 }} />
         </Animated.View>

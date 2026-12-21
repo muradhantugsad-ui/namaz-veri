@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Salât",
+    "name": "Muslim Plus",
     "slug": "salat",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -52,7 +52,7 @@
           "widgets": [
             {
               "name": "Vakit",
-              "label": "Salât · Vakitler ve günün ayeti",
+              "label": "Muslim Plus · Vakitler ve günün ayeti",
               "description": "Namaz vakitleri, kalan süre ve günün ayeti. Rengi uygulamanın temasına uyar.",
               "minWidth": "250dp",
               "minHeight": "110dp",
