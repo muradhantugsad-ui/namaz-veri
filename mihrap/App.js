@@ -1,7 +1,7 @@
 // Salât: Namaz, Kur'an ve Kıble Bulucu
 // Arayüz: assets/salat-web.js (son Mihrap/Salât sayfası). Telefon tarafı: bildirim, konum, paylaşma, geri tuşu.
 import React, { useEffect, useRef, useState } from 'react';
-import { View, BackHandler, Linking, Platform, StatusBar, Vibration, Share, AppState } from 'react-native';
+import { View, BackHandler, Linking, Platform, StatusBar, Vibration, Share, AppState, Animated, Image, Text, ActivityIndicator, StyleSheet } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Notifications from 'expo-notifications';
@@ -85,6 +85,15 @@ function Shell() {
   const web = useRef(null);
   const canBack = useRef(false);
   const [bg, setBg] = useState('#04140E');
+  // Açılış ekranı: sayfa hazır olana kadar logo gösterilir, sonra yumuşakça kaybolur
+  const [gone, setGone] = useState(false);
+  const fade = useRef(new Animated.Value(1)).current;
+  const hid = useRef(false);
+  const hideSplash = () => {
+    if (hid.current) return; hid.current = true;
+    Animated.timing(fade, { toValue: 0, duration: 450, useNativeDriver: true }).start(() => setGone(true));
+  };
+  useEffect(() => { const t = setTimeout(hideSplash, 9000); return () => clearTimeout(t); }, []);
   const insRef = useRef({ t: 0, b: 0 });
   const setIns = () => {
     const { t, b } = insRef.current;
@@ -108,7 +117,8 @@ function Shell() {
 
   const onMessage = async (e) => {
     let m; try { m = JSON.parse(e.nativeEvent.data); } catch (x) { return; }
-    if (m.type === 'jobs') schedule(m.jobs);
+    if (m.type === 'ready') hideSplash();
+    else if (m.type === 'jobs') schedule(m.jobs);
     else if (m.type === 'wd') saveAndRefresh(m);
     else if (m.type === 'exit') { BackHandler.exitApp(); }
     else if (m.type === 'pinwidget') {
@@ -159,6 +169,14 @@ function Shell() {
         }}
         onOpenWindow={(e) => Linking.openURL(e.nativeEvent.targetUrl).catch(() => {})}
       />
+      {!gone && (
+        <Animated.View pointerEvents={gone ? 'none' : 'auto'} style={[StyleSheet.absoluteFill, { backgroundColor: '#04180F', opacity: fade, alignItems: 'center', justifyContent: 'center' }]}>
+          <Image source={require('./assets/icon.png')} style={{ width: 120, height: 120, borderRadius: 28 }} />
+          <Text style={{ marginTop: 18, fontSize: 30, color: '#E7C36A', letterSpacing: 1 }}>Salât</Text>
+          <Text style={{ marginTop: 4, fontSize: 12, color: '#9FB5A8', letterSpacing: 3 }}>NAMAZ · KUR'AN · KIBLE</Text>
+          <ActivityIndicator color="#E7C36A" style={{ marginTop: 28 }} />
+        </Animated.View>
+      )}
     </View>
   );
 }
