@@ -1,4 +1,4 @@
-// Muslim Plus: Namaz, Kur'an, Kıble Bulucu
+// Muslim Plus: Namaz, Kur'an, Kıble
 // Arayüz: assets/salat-web.js (son Mihrap/Muslim Plus sayfası). Telefon tarafı: bildirim, konum, paylaşma, geri tuşu.
 import React, { useEffect, useRef, useState } from 'react';
 import { View, BackHandler, Linking, Platform, StatusBar, Vibration, Share, AppState, Animated, Image, Text, ActivityIndicator, StyleSheet } from 'react-native';
