@@ -22,7 +22,8 @@
         "ACCESS_FINE_LOCATION",
         "POST_NOTIFICATIONS",
         "SCHEDULE_EXACT_ALARM"
-      ]
+      ],
+      "versionCode": 1
     },
     "ios": {
       "bundleIdentifier": "com.salat.namaz",
