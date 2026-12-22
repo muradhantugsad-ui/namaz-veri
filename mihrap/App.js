@@ -1,7 +1,7 @@
 // Muslim Plus: Namaz, Kur'an, Kıble
 // Arayüz: assets/salat-web.js (son Mihrap/Muslim Plus sayfası). Telefon tarafı: bildirim, konum, paylaşma, geri tuşu.
 import React, { useEffect, useRef, useState } from 'react';
-import { View, BackHandler, Linking, Platform, StatusBar, Vibration, Share, AppState, Animated, Image, Text, ActivityIndicator, StyleSheet } from 'react-native';
+import { Alert, View, BackHandler, Linking, Platform, StatusBar, Vibration, Share, AppState, Animated, Image, Text, ActivityIndicator, StyleSheet } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Notifications from 'expo-notifications';
@@ -66,6 +66,16 @@ async function doSchedule(jobs) {
   if (status !== 'granted') status = (await Notifications.requestPermissionsAsync()).status;
   if (status !== 'granted') return;
   await ensureChannel();
+  // İlk kurulumda bir kez: pil ayarı için tek dokunuşluk yönlendirme (Xiaomi vb. bildirimi engelleyebilir)
+  try {
+    const f = FileSystem.documentDirectory + 'onb1';
+    if (Platform.OS === 'android' && !(await FileSystem.getInfoAsync(f)).exists) {
+      await FileSystem.writeAsStringAsync(f, '1');
+      Alert.alert('Bildirimler zamanında gelsin',
+        'Telefon pil tasarrufu bildirimleri engelleyebilir. Açılan sayfada Pil bölümüne gir ve “Kısıtlama yok” seç.',
+        [{ text: 'Sonra' }, { text: 'Ayarla', onPress: () => Linking.openSettings().catch(() => {}) }]);
+    }
+  } catch (x) {}
   await Notifications.cancelAllScheduledNotificationsAsync();
   const now = Date.now();
   for (const j of (jobs || []).filter((x) => x.at > now).slice(0, Platform.OS === 'ios' ? 60 : 200)) {
