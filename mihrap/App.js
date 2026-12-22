@@ -47,28 +47,32 @@ const INJECT = `(function(){
 // Bildirimleri sırayla kur (üst üste binmesin)
 let chain = Promise.resolve();
 const schedule = (jobs) => { chain = chain.then(() => doSchedule(jobs)).catch(() => {}); return chain; };
+async function ensureChannel() {
+  if (Platform.OS !== 'android') return;
+  await Notifications.setNotificationChannelAsync('vakit3', {
+    name: 'Namaz vakitleri',
+    importance: Notifications.AndroidImportance.MAX,
+    sound: 'vakit.wav',
+    vibrationPattern: [0, 400, 200, 400],
+    audioAttributes: { usage: Notifications.AndroidAudioUsage.NOTIFICATION, contentType: Notifications.AndroidAudioContentType.SONIFICATION },
+    lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
+    enableVibrate: true,
+  });
+}
+
 async function doSchedule(jobs) {
   const cur = await Notifications.getPermissionsAsync();
   let status = cur.status;
   if (status !== 'granted') status = (await Notifications.requestPermissionsAsync()).status;
   if (status !== 'granted') return;
-  if (Platform.OS === 'android') {
-    await Notifications.setNotificationChannelAsync('vakit2', {
-      name: 'Namaz vakitleri',
-      importance: Notifications.AndroidImportance.MAX,
-      sound: 'vakit.wav',
-      vibrationPattern: [0, 400, 200, 400],
-      audioAttributes: { usage: Notifications.AndroidAudioUsage.NOTIFICATION, contentType: Notifications.AndroidAudioContentType.SONIFICATION },
-      lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
-    });
-  }
+  await ensureChannel();
   await Notifications.cancelAllScheduledNotificationsAsync();
   const now = Date.now();
   for (const j of (jobs || []).filter((x) => x.at > now).slice(0, Platform.OS === 'ios' ? 60 : 200)) {
     await Notifications.scheduleNotificationAsync({
       identifier: j.id,
       content: { title: j.title, body: j.body, sound: 'vakit.wav' },
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(j.at), channelId: 'vakit2' },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(j.at), channelId: 'vakit3' },
     }).catch(() => {});
   }
 }
@@ -120,6 +124,25 @@ function Shell() {
     if (m.type === 'ready') hideSplash();
     else if (m.type === 'jobs') schedule(m.jobs);
     else if (m.type === 'wd') saveAndRefresh(m);
+    else if (m.type === 'testnotif') {
+      let msg = '';
+      try {
+        let st = (await Notifications.getPermissionsAsync()).status;
+        if (st !== 'granted') st = (await Notifications.requestPermissionsAsync()).status;
+        if (st !== 'granted') msg = 'Bildirim izni kapalı. “Uygulama ayarları”ndan Bildirimler’i aç.';
+        else {
+          await ensureChannel();
+          await Notifications.scheduleNotificationAsync({
+            content: { title: 'Muslim Plus test', body: 'Bildirim ve ses çalışıyor.', sound: 'vakit.wav' },
+            trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(Date.now() + 5000), channelId: 'vakit3' },
+          });
+          const n = (await Notifications.getAllScheduledNotificationsAsync()).length;
+          msg = 'İzin tamam. Test 5 sn sonra gelecek. Planlı bildirim: ' + n + '. Gelmezse pil ve otomatik başlat ayarına bak.';
+        }
+      } catch (x) { msg = 'Hata: ' + String((x && x.message) || x).slice(0, 120); }
+      if (web.current) web.current.injectJavaScript('window.__testres&&window.__testres(' + JSON.stringify(msg) + ');true;');
+    }
+    else if (m.type === 'opensettings') { try { await Linking.openSettings(); } catch (x) {} }
     else if (m.type === 'exit') { BackHandler.exitApp(); }
     else if (m.type === 'pinwidget') {
       let ok = false;
