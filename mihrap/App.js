@@ -189,6 +189,10 @@ function Shell() {
         setSupportMultipleWindows
         mixedContentMode="always"
         overScrollMode="never"
+        pullToRefreshEnabled={false}
+        setBuiltInZoomControls={false}
+        setDisplayZoomControls={false}
+        allowsBackForwardNavigationGestures={false}
         textZoom={100}
         injectedJavaScriptBeforeContentLoaded={INJECT}
         onLoadEnd={setIns}
