@@ -1,3 +1,3 @@
-Başladı: 2026-12-23T00:28:48+03:00
+Başladı: 2026-12-24T00:30:06+03:00
 Toplam 869 ilçe, güncellenecek 0
 Bitti: 0 güncellendi, 0 başarısız, 869/869 ilçede veri var.
