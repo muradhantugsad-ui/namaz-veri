@@ -60,7 +60,7 @@ export function VakitWidget({ data }) {
             <FlexWidget style={{ flexDirection: 'row', alignItems: 'center' }}>
               <TextWidget text="Muslim Plus" style={{ fontFamily: SERIF, fontSize: 13, color: P.gd }} />
               <FlexWidget style={{ width: 10, height: 1, backgroundColor: P.line, marginHorizontal: 5 }} />
-              <TextWidget text={name.toUpperCase() + ' VAKTİNE'} style={{ fontFamily: SERIF, fontSize: 10, color: P.mu, letterSpacing: 1.2 }} />
+              <TextWidget text={name.replace(/i/g, 'İ').replace(/ı/g, 'I').toUpperCase() + ' VAKTİNE'} style={{ fontFamily: SERIF, fontSize: 10, color: P.mu, letterSpacing: 1.2 }} />
             </FlexWidget>
             <TextWidget text={hm(v.next[2])} style={{ fontFamily: DIGIT, fontSize: 30, color: P.gd }} />
           </FlexWidget>

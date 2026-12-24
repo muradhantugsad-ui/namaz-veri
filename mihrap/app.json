@@ -23,7 +23,12 @@
         "POST_NOTIFICATIONS",
         "SCHEDULE_EXACT_ALARM"
       ],
-      "versionCode": 1
+      "versionCode": 1,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
     },
     "ios": {
       "bundleIdentifier": "com.salat.namaz",
@@ -41,6 +46,8 @@
       [
         "expo-notifications",
         {
+          "icon": "./assets/notif.png",
+          "color": "#D4AF37",
           "sounds": [
             "./assets/sounds/vakit.wav"
           ]

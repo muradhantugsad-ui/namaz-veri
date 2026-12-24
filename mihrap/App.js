@@ -45,8 +45,9 @@ const INJECT = `(function(){
 })();true;`;
 
 // Bildirimleri sırayla kur (üst üste binmesin)
+const TEST_ID = 'test';
 let chain = Promise.resolve();
-const schedule = (jobs) => { chain = chain.then(() => doSchedule(jobs)).catch(() => {}); return chain; };
+const schedule = (jobs) => { chain = chain.then(() => doSchedule(jobs)).then(() => setupTiming(jobs)).catch(() => {}); return chain; };
 async function ensureChannel() {
   if (Platform.OS !== 'android') return;
   await Notifications.setNotificationChannelAsync('vakit3', {
@@ -58,33 +59,88 @@ async function ensureChannel() {
     lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
     enableVibrate: true,
   });
+  await Notifications.setNotificationChannelAsync('sessiz1', {
+    name: 'Sessiz vakitler',
+    importance: Notifications.AndroidImportance.DEFAULT,
+    sound: null,
+    enableVibrate: false,
+    lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
+  });
 }
 
+// İzinler sırayla istenir: Android aynı anda iki izin penceresi açamaz, ikincisi reddedilmiş sayılır
+let locP = null;
+const askLocation = () => {
+  if (!locP) locP = Location.requestForegroundPermissionsAsync().then((r) => r.status === 'granted').catch(() => false);
+  return locP;
+};
+let asked = false;
+async function canNotify() {
+  await askLocation();
+  if ((await Notifications.getPermissionsAsync()).status === 'granted') return true;
+  if (asked) return false; // aynı açılışta tekrar tekrar sorma
+  asked = true;
+  return (await Notifications.requestPermissionsAsync()).status === 'granted';
+}
+
+const known = new Map(); // bu açılışta kurulan bildirimler: id -> içerik
 async function doSchedule(jobs) {
-  const cur = await Notifications.getPermissionsAsync();
-  let status = cur.status;
-  if (status !== 'granted') status = (await Notifications.requestPermissionsAsync()).status;
-  if (status !== 'granted') return;
+  if (!(await canNotify())) return;
   await ensureChannel();
-  // İlk kurulumda bir kez: pil ayarı için tek dokunuşluk yönlendirme (Xiaomi vb. bildirimi engelleyebilir)
+  // Hepsini silip baştan kurma: uygulama o sırada kapanırsa bildirimler kaybolur. Sadece değişeni güncelle.
+  const now = Date.now();
+  const list = (jobs || []).filter((x) => x.at > now).slice(0, Platform.OS === 'ios' ? 60 : 300);
+  const want = new Set(list.map((j) => j.id));
+  const cur = await Notifications.getAllScheduledNotificationsAsync().catch(() => []);
+  for (const n of cur) {
+    if (n.identifier === TEST_ID || want.has(n.identifier)) continue;
+    known.delete(n.identifier);
+    await Notifications.cancelScheduledNotificationAsync(n.identifier).catch(() => {});
+  }
+  for (const j of list) {
+    const sig = j.at + '|' + j.snd + '|' + j.title + '|' + j.body;
+    if (known.get(j.id) === sig) continue;
+    const quiet = j.snd === 0;
+    try {
+      await Notifications.scheduleNotificationAsync({
+        identifier: j.id,
+        content: { title: j.title, body: j.body, sound: quiet ? false : 'vakit.wav' },
+        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(j.at), channelId: quiet ? 'sessiz1' : 'vakit3' },
+      });
+      known.set(j.id, sig);
+    } catch (x) {}
+  }
+}
+
+// Kurulumdan sonra bir kez: bildirimin tam vaktinde gelmesi için gereken ayarlar
+const once = async (name) => {
+  const f = FileSystem.documentDirectory + name;
+  if ((await FileSystem.getInfoAsync(f)).exists) return false;
+  await FileSystem.writeAsStringAsync(f, '1');
+  return true;
+};
+const ask = (title, body) => new Promise((res) => Alert.alert(title, body,
+  [{ text: 'Sonra', onPress: () => res(false) }, { text: 'Ayarla', onPress: () => res(true) }],
+  { cancelable: true, onDismiss: () => res(false) }));
+async function setupTiming(jobs) {
+  if (Platform.OS !== 'android') return;
+  if ((await Notifications.getPermissionsAsync()).status !== 'granted') return;
   try {
-    const f = FileSystem.documentDirectory + 'onb1';
-    if (Platform.OS === 'android' && !(await FileSystem.getInfoAsync(f)).exists) {
-      await FileSystem.writeAsStringAsync(f, '1');
-      Alert.alert('Bildirimler zamanında gelsin',
-        'Telefon pil tasarrufu bildirimleri engelleyebilir. Açılan sayfada Pil bölümüne gir ve “Kısıtlama yok” seç.',
-        [{ text: 'Sonra' }, { text: 'Ayarla', onPress: () => Linking.openSettings().catch(() => {}) }]);
+    // Android 14+: tam zamanlı alarm izni kapalı gelir, kapalıyken bildirim gecikir
+    if (!(await Notifications.getExactAlarmPermissionsAsync()).granted && (await once('exact1'))) {
+      if (await ask('Vakit bildirimi tam zamanında gelsin', 'Açılan sayfada Muslim Plus için izni aç, sonra geri dön.')) {
+        const r = await Notifications.requestExactAlarmPermissionsAsync();
+        if (r.granted) { known.clear(); await doSchedule(jobs); }
+      }
     }
   } catch (x) {}
-  await Notifications.cancelAllScheduledNotificationsAsync();
-  const now = Date.now();
-  for (const j of (jobs || []).filter((x) => x.at > now).slice(0, Platform.OS === 'ios' ? 60 : 200)) {
-    await Notifications.scheduleNotificationAsync({
-      identifier: j.id,
-      content: { title: j.title, body: j.body, sound: 'vakit.wav' },
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(j.at), channelId: 'vakit3' },
-    }).catch(() => {});
-  }
+  try {
+    // Pil uyarısı sadece bildirimi sık engelleyen markalarda
+    const brand = String((Platform.constants && Platform.constants.Manufacturer) || '');
+    if (/xiaomi|redmi|poco|huawei|honor|oppo|realme|vivo|oneplus|samsung|tecno|infinix/i.test(brand) && (await once('onb1'))) {
+      if (await ask('Telefon bildirimi engellemesin', 'Açılan sayfada Pil bölümüne gir ve “Kısıtlama yok” seç.')) await Linking.openSettings();
+    }
+  } catch (x) {}
 }
 
 const lum = (c) => {
@@ -97,7 +153,7 @@ const lum = (c) => {
 function Shell() {
   const insets = useSafeAreaInsets();
   const web = useRef(null);
-  const canBack = useRef(false);
+  const [wk, setWk] = useState(0);
   const [bg, setBg] = useState('#04140E');
   // Açılış ekranı: sayfa hazır olana kadar logo gösterilir, sonra yumuşakça kaybolur
   const [gone, setGone] = useState(false);
@@ -117,7 +173,7 @@ function Shell() {
   useEffect(() => { setIns(); }, [insets.top, insets.bottom]);
 
   useEffect(() => {
-    Location.requestForegroundPermissionsAsync().catch(() => {});
+    askLocation();
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       // Gezinmeyi sayfa yönetir: geri yığını boşsa sayfa 'exit' mesajı yollar
       if (web.current) { web.current.injectJavaScript('window.__back&&window.__back();true;'); return true; }
@@ -131,7 +187,11 @@ function Shell() {
 
   const onMessage = async (e) => {
     let m; try { m = JSON.parse(e.nativeEvent.data); } catch (x) { return; }
-    if (m.type === 'ready') hideSplash();
+    if (m.type === 'ready') {
+      hideSplash();
+      // İlk açılışta konum izni verildiyse şehir kendiliğinden bulunur
+      askLocation().then((ok) => { if (ok && web.current) web.current.injectJavaScript('window.__autoloc&&window.__autoloc();true;'); });
+    }
     else if (m.type === 'jobs') schedule(m.jobs);
     else if (m.type === 'wd') saveAndRefresh(m);
     else if (m.type === 'testnotif') {
@@ -139,15 +199,19 @@ function Shell() {
       try {
         let st = (await Notifications.getPermissionsAsync()).status;
         if (st !== 'granted') st = (await Notifications.requestPermissionsAsync()).status;
-        if (st !== 'granted') msg = 'Bildirim izni kapalı. “Uygulama ayarları”ndan Bildirimler’i aç.';
+        if (st !== 'granted') {
+          msg = 'Bildirim izni kapalı. Ayarlardan Bildirimler’i aç.';
+          Alert.alert('Bildirim izni kapalı', 'Açılan sayfada Bildirimler’i aç.', [{ text: 'Sonra' }, { text: 'Ayarları aç', onPress: () => Linking.openSettings().catch(() => {}) }]);
+        }
         else {
           await ensureChannel();
           await Notifications.scheduleNotificationAsync({
+            identifier: TEST_ID,
             content: { title: 'Muslim Plus test', body: 'Bildirim ve ses çalışıyor.', sound: 'vakit.wav' },
             trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(Date.now() + 5000), channelId: 'vakit3' },
           });
           const n = (await Notifications.getAllScheduledNotificationsAsync()).length;
-          msg = 'İzin tamam. Test 5 sn sonra gelecek. Planlı bildirim: ' + n + '. Gelmezse pil ve otomatik başlat ayarına bak.';
+          msg = 'İzin tamam. Test 5 sn sonra gelecek. Planlı bildirim: ' + n + '. Gelmezse telefon ayarlarında pil için “Kısıtlama yok” seç.';
         }
       } catch (x) { msg = 'Hata: ' + String((x && x.message) || x).slice(0, 120); }
       if (web.current) web.current.injectJavaScript('window.__testres&&window.__testres(' + JSON.stringify(msg) + ');true;');
@@ -177,7 +241,10 @@ function Shell() {
     <View style={{ flex: 1, backgroundColor: bg }}>
       <StatusBar barStyle={light ? 'dark-content' : 'light-content'} backgroundColor="transparent" translucent />
       <WebView
+        key={wk}
         ref={web}
+        onRenderProcessGone={() => setWk((n) => n + 1)}
+        onContentProcessDidTerminate={() => setWk((n) => n + 1)}
         style={{ flex: 1, backgroundColor: bg }}
         source={SOURCE}
         originWhitelist={['*']}
@@ -197,7 +264,6 @@ function Shell() {
         injectedJavaScriptBeforeContentLoaded={INJECT}
         onLoadEnd={setIns}
         onMessage={onMessage}
-        onNavigationStateChange={(n) => { canBack.current = !!n.canGoBack; }}
         onShouldStartLoadWithRequest={(r) => {
           const u = (r.url || '').split('#')[0];
           if (u === 'about:blank' || u === '' || r.url.startsWith(BASE) || u.startsWith('data:')) return true;
