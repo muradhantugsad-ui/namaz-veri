@@ -50,8 +50,19 @@ let chain = Promise.resolve();
 const schedule = (jobs) => { chain = chain.then(() => doSchedule(jobs)).then(() => setupTiming(jobs)).catch(() => {}); return chain; };
 async function ensureChannel() {
   if (Platform.OS !== 'android') return;
+  // Beş vakit: alarm sesi olarak çalar, telefon sessizde ya da titreşimdeyken de duyulur
+  await Notifications.setNotificationChannelAsync('vakitalarm1', {
+    name: 'Namaz vakitleri (sessizde de çalar)',
+    importance: Notifications.AndroidImportance.MAX,
+    sound: 'vakit.wav',
+    vibrationPattern: [0, 400, 200, 400],
+    audioAttributes: { usage: Notifications.AndroidAudioUsage.ALARM, contentType: Notifications.AndroidAudioContentType.SONIFICATION },
+    lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
+    enableVibrate: true,
+  });
+  // Diğerleri: telefonun ses moduna uyar, titreşim modunda titrer
   await Notifications.setNotificationChannelAsync('vakit3', {
-    name: 'Namaz vakitleri',
+    name: 'Diğer bildirimler',
     importance: Notifications.AndroidImportance.MAX,
     sound: 'vakit.wav',
     vibrationPattern: [0, 400, 200, 400],
@@ -105,7 +116,7 @@ async function doSchedule(jobs) {
       await Notifications.scheduleNotificationAsync({
         identifier: j.id,
         content: { title: j.title, body: j.body, sound: quiet ? false : 'vakit.wav' },
-        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(j.at), channelId: quiet ? 'sessiz1' : 'vakit3' },
+        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(j.at), channelId: quiet ? 'sessiz1' : j.snd === 1 ? 'vakitalarm1' : 'vakit3' },
       });
       known.set(j.id, sig);
     } catch (x) {}
@@ -208,10 +219,10 @@ function Shell() {
           await Notifications.scheduleNotificationAsync({
             identifier: TEST_ID,
             content: { title: 'Muslim Plus test', body: 'Bildirim ve ses çalışıyor.', sound: 'vakit.wav' },
-            trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(Date.now() + 5000), channelId: 'vakit3' },
+            trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(Date.now() + 5000), channelId: 'vakitalarm1' },
           });
           const n = (await Notifications.getAllScheduledNotificationsAsync()).length;
-          msg = 'İzin tamam. Test 5 sn sonra gelecek. Planlı bildirim: ' + n + '. Gelmezse telefon ayarlarında pil için “Kısıtlama yok” seç.';
+          msg = 'İzin tamam. Test 5 sn sonra gelecek. Planlı bildirim: ' + n + '. Ses çıkmazsa telefonun alarm sesini aç. Bildirim gelmezse pil için “Kısıtlama yok” seç.';
         }
       } catch (x) { msg = 'Hata: ' + String((x && x.message) || x).slice(0, 120); }
       if (web.current) web.current.injectJavaScript('window.__testres&&window.__testres(' + JSON.stringify(msg) + ');true;');
