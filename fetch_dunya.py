@@ -7,6 +7,7 @@ from html.parser import HTMLParser
 import fetch_site as S
 OUT=S.OUT; GECELIK=int(os.environ.get("GECELIK") or "2000"); DAKIKA=int(os.environ.get("DAKIKA") or "170"); T0=time.time(); EN_AZ_GUN=int(os.environ.get("EN_AZ_GUN","45"))
 YALNIZ=[x.strip() for x in os.environ.get("ULKELER","").split(",") if x.strip()]
+KUZEY=["ALMANYA","FRANSA","HOLLANDA","BELCIKA","AVUSTURYA","ISVICRE","INGILTERE","ISVEC","DANIMARKA","NORVEC","FINLANDIYA","IRLANDA","ITALYA","KANADA","RUSYA","UKRAYNA","POLONYA","ROMANYA","KAZAKISTAN"]
 ONCE=["ENDONEZYA","PAKISTAN","HINDISTAN","BANGLADES","NIJERYA","MISIR","IRAN","CEZAYIR","SUDAN"]
 REG="/tr-TR/home/GetRegList?ChangeType=%s&CountryId=%s&Culture=tr-TR"
 class Sec(HTMLParser):
@@ -60,6 +61,9 @@ def main():
     pl=yerler(); hepsi=[(c[0],c[2]) for u in pl["ulkeler"] if not YALNIZ or sade(u[1]) in YALNIZ for c in u[2]]
     # her ülkeden iki örnek önce iner: hesabın o ülkede Diyanet'e uyduğu bunlarla denetlenir
     ornek=[x for u in pl["ulkeler"] if u[2] and (not YALNIZ or sade(u[1]) in YALNIZ) for c in [u[2][0],u[2][len(u[2])//2]] for x in [(c[0],c[2])]]
+    # kuzeyde hesap 10 dakikaya kadar şaşabildiği için tabloya en çok orada gerek var; ülkesiz deniz noktaları en sona
+    sira={k:i for i,k in enumerate(KUZEY)}; grup={c[0]:(sira.get(sade(u[1]),50) if "OKYANUS" not in sade(u[1]) else 99) for u in pl["ulkeler"] for c in u[2]}
+    hepsi.sort(key=lambda x:grup[x[0]]); ornek.sort(key=lambda x:grup[x[0]]==99)
     todo=[x for x in dict.fromkeys(ornek+hepsi) if kalan(x[0])<EN_AZ_GUN][:GECELIK]; ok=ust=0
     S.P(f"Toplam {len(hepsi)} yer, bu gece {len(todo)}")
     for cid,url in todo:
