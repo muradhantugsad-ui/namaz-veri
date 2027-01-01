@@ -5,6 +5,8 @@ import { FlexWidget, TextWidget } from 'react-native-android-widget';
 const SERIF = 'Marcellus_400Regular', DIGIT = 'CinzelDecorative_700Bold';
 const p2 = (n) => String(n).padStart(2, '0');
 const hm = (ms) => { const d = new Date(ms); return p2(d.getHours()) + ':' + p2(d.getMinutes()); };
+// Yurt dışında o yerin saati (x[3]) ve günü (x[4]) sayfadan hazır gelir
+const saat = (x) => x[3] || hm(x[2]);
 const FILL = { width: 'match_parent', height: 'match_parent' };
 const HEX = /^#[0-9a-f]{6}$/i;
 const rgba = (h, a) => 'rgba(' + parseInt(h.slice(1, 3), 16) + ', ' + parseInt(h.slice(3, 5), 16) + ', ' + parseInt(h.slice(5, 7), 16) + ', ' + a + ')';
@@ -22,7 +24,7 @@ function parse(data, now) {
   const next = t.find((x) => x[2] > now);
   if (!next) return null;
   const day = new Date(next[2]); day.setHours(0, 0, 0, 0);
-  const todays = t.filter((x) => { const d = new Date(x[2]); d.setHours(0, 0, 0, 0); return d.getTime() === day.getTime(); });
+  const todays = next[3] ? t.filter((x) => x[4] === next[4]) : t.filter((x) => { const d = new Date(x[2]); d.setHours(0, 0, 0, 0); return d.getTime() === day.getTime(); });
   const mins = Math.max(0, Math.round((next[2] - now) / 60000));
   const left = mins >= 60 ? Math.floor(mins / 60) + ' sa ' + (mins % 60) + ' dk' : mins + ' dk';
   return { next, todays, left };
@@ -62,7 +64,7 @@ export function VakitWidget({ data }) {
               <FlexWidget style={{ width: 10, height: 1, backgroundColor: P.line, marginHorizontal: 5 }} />
               <TextWidget text={name.replace(/i/g, 'İ').replace(/ı/g, 'I').toUpperCase() + ' VAKTİNE'} style={{ fontFamily: SERIF, fontSize: 10, color: P.mu, letterSpacing: 1.2 }} />
             </FlexWidget>
-            <TextWidget text={hm(v.next[2])} style={{ fontFamily: DIGIT, fontSize: 30, color: P.gd }} />
+            <TextWidget text={saat(v.next)} style={{ fontFamily: DIGIT, fontSize: 30, color: P.gd }} />
           </FlexWidget>
           <FlexWidget style={{ flexDirection: 'column', alignItems: 'flex-end' }}>
             <TextWidget text={v.left} style={{ fontFamily: SERIF, fontSize: 19, color: P.tx }} />
@@ -76,7 +78,7 @@ export function VakitWidget({ data }) {
               <FlexWidget key={x[1]} style={{ flexDirection: 'column', alignItems: 'center', paddingVertical: 3, paddingHorizontal: 6, borderRadius: 12,
                 backgroundColor: on ? P.ac : 'rgba(0, 0, 0, 0)' }}>
                 <TextWidget text={x[0] === 'Sabah' ? 'İmsak' : x[0]} style={{ fontFamily: SERIF, fontSize: 10, color: on ? P.onac : P.mu }} />
-                <TextWidget text={hm(x[2])} style={{ fontFamily: SERIF, fontSize: 12, color: on ? P.onac : P.tx }} />
+                <TextWidget text={saat(x)} style={{ fontFamily: SERIF, fontSize: 12, color: on ? P.onac : P.tx }} />
               </FlexWidget>
             );
           })}
