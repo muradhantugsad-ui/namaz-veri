@@ -80,14 +80,40 @@ async function ensureChannel() {
 }
 
 // İzinler sırayla istenir: Android aynı anda iki izin penceresi açamaz, ikincisi reddedilmiş sayılır
-let locP = null;
-const askLocation = () => {
-  if (!locP) locP = Location.requestForegroundPermissionsAsync().then((r) => r.status === 'granted').catch(() => false);
-  return locP;
+let locP = Promise.resolve();
+// Konumu telefondan al. sor=false iken hiçbir pencere açılmaz. Yaklaşık konum izni de yeter.
+const withTimeout = (p, ms) => Promise.race([p, new Promise((res) => setTimeout(() => res(null), ms))]);
+async function readLocation(sor) {
+  let p = await Location.getForegroundPermissionsAsync();
+  if (p.status !== 'granted' && sor) {
+    const once = p.canAskAgain;
+    p = await Location.requestForegroundPermissionsAsync();
+    if (p.status !== 'granted' && !once && !p.canAskAgain) {
+      // Telefon artık pencere göstermiyor: izin yalnız ayarlardan açılır
+      Alert.alert('Konum izni kapalı', 'Konumunu kullanmak için açılan sayfada İzinler > Konum’u aç. İstersen şehrini listeden de seçebilirsin.',
+        [{ text: 'Şehir seçeceğim' }, { text: 'Ayarları aç', onPress: () => Linking.openSettings().catch(() => {}) }]);
+    }
+  }
+  if (p.status !== 'granted') return { ok: 0, why: 'izin' };
+  const services = await Location.hasServicesEnabledAsync().catch(() => true);
+  if (!services && !sor) return { ok: 0, why: 'kapali' };
+  const pack = (q) => ({ ok: 1, lat: q.coords.latitude, lon: q.coords.longitude, t: q.timestamp });
+  let q = services ? await Location.getLastKnownPositionAsync({ maxAge: 5 * 60000, requiredAccuracy: 3000 }).catch(() => null) : null;
+  if (!q) q = await withTimeout(Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced, mayShowUserSettingsDialog: !!sor }).catch(() => null), sor ? 30000 : 15000);
+  if (!q) q = await Location.getLastKnownPositionAsync({ maxAge: 10 * 60000, requiredAccuracy: 5000 }).catch(() => null);
+  if (q) return pack(q);
+  // Konum bu sırada pencereden açılmış olabilir, yeniden bak
+  const on = services || (await Location.hasServicesEnabledAsync().catch(() => false));
+  return { ok: 0, why: on ? 'yok' : 'kapali', tam: p.android && p.android.accuracy === 'fine' ? 1 : 0 };
+}
+const getLocation = (sor) => {
+  const r = locP.then(() => readLocation(sor)).catch(() => ({ ok: 0, why: 'yok' }));
+  locP = r.then(() => {});
+  return r;
 };
 let asked = false;
 async function canNotify() {
-  await askLocation();
+  await locP; // konum penceresi açıksa kapanmasını bekle
   if ((await Notifications.getPermissionsAsync()).status === 'granted') return true;
   if (asked) return false; // aynı açılışta tekrar tekrar sorma
   asked = true;
@@ -96,11 +122,18 @@ async function canNotify() {
 
 const known = new Map(); // bu açılışta kurulan bildirimler: id -> içerik
 async function doSchedule(jobs) {
-  if (!(await canNotify())) return;
+  // Yer seçilmediyse liste boş gelir: izin sorma, varsa eski yerin bildirimlerini kaldır
+  if (jobs && jobs.length && !(await canNotify())) return;
   await ensureChannel();
   // Hepsini silip baştan kurma: uygulama o sırada kapanırsa bildirimler kaybolur. Sadece değişeni güncelle.
   const now = Date.now();
-  const list = (jobs || []).filter((x) => x.at > now).slice(0, Platform.OS === 'ios' ? 60 : 300);
+  // Android bir uygulamaya en çok 500 alarm verir, sayfa 400'ü aşmaz. iPhone 64 bildirim tutar.
+  const all = (jobs || []).filter((x) => x.at > now);
+  const list = all.slice(0, Platform.OS === 'ios' ? 60 : 420);
+  if (Platform.OS === 'ios' && all.length > list.length) {
+    const last = list[list.length - 1];
+    list[list.length - 1] = { id: 'son3', at: last.at, title: 'Vakit bildirimleri durdu', body: 'Yeniden başlaması için uygulamayı aç.' };
+  }
   const want = new Set(list.map((j) => j.id));
   const cur = await Notifications.getAllScheduledNotificationsAsync().catch(() => []);
   for (const n of cur) {
@@ -134,6 +167,7 @@ const ask = (title, body) => new Promise((res) => Alert.alert(title, body,
   [{ text: 'Sonra', onPress: () => res(false) }, { text: 'Ayarla', onPress: () => res(true) }],
   { cancelable: true, onDismiss: () => res(false) }));
 async function setupTiming(jobs) {
+  if (!jobs || !jobs.length) return;
   if (Platform.OS !== 'android') return;
   if ((await Notifications.getPermissionsAsync()).status !== 'granted') return;
   try {
@@ -184,24 +218,24 @@ function Shell() {
   useEffect(() => { setIns(); }, [insets.top, insets.bottom]);
 
   useEffect(() => {
-    askLocation();
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       // Gezinmeyi sayfa yönetir: geri yığını boşsa sayfa 'exit' mesajı yollar
       if (web.current) { web.current.injectJavaScript('window.__back&&window.__back();true;'); return true; }
       return false;
     });
     const st = AppState.addEventListener('change', (s) => {
-      if (s === 'active' && web.current) web.current.injectJavaScript('window.__sync&&window.__sync();true;');
+      if (s === 'active' && web.current) web.current.injectJavaScript('window.__sync&&window.__sync();window.__yer&&window.__yer();true;');
     });
     return () => { sub.remove(); st.remove(); };
   }, []);
 
   const onMessage = async (e) => {
     let m; try { m = JSON.parse(e.nativeEvent.data); } catch (x) { return; }
-    if (m.type === 'ready') {
-      hideSplash();
-      // İlk açılışta konum izni verildiyse şehir kendiliğinden bulunur
-      askLocation().then((ok) => { if (ok && web.current) web.current.injectJavaScript('window.__autoloc&&window.__autoloc();true;'); });
+    if (m.type === 'ready') hideSplash();
+    else if (m.type === 'konum') {
+      // Konum yalnız sayfa isteyince alınır: düğmeye basınca sorarak, sonraki açılışlarda sessizce
+      const q = await getLocation(!!m.sor);
+      if (web.current) web.current.injectJavaScript('window.__konum&&window.__konum(' + JSON.stringify(String(m.id)) + ',' + JSON.stringify(q) + ');true;');
     }
     else if (m.type === 'jobs') schedule(m.jobs);
     else if (m.type === 'wd') saveAndRefresh(m);
