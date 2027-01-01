@@ -2,6 +2,8 @@ name: Diyanet yurt dışı vakitleri
 
 # Veri "dunya" dalına yazılır; main dalı ve Türkiye robotu etkilenmez.
 on:
+  schedule:
+    - cron: "35 0 * * *"
   workflow_dispatch:
     inputs:
       ulkeler:
