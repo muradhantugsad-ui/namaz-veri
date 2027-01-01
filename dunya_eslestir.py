@@ -61,6 +61,14 @@ def esle(u,ad,t):
         if k[i]<=3.5: return aday[i],True
     k,o=hata(slice(None)); i=int(np.argmin(o))
     return (i,False) if k[i]<=2.5 else None
+def saat_uyar(t,tz):
+    """Tablonun yaz saati günleri dilimle aynı mı (Kudüs'te Diyanet Filistin takvimini izler, İsrail dilimiyle iki gün bir saat kayar)"""
+    z=zoneinfo.ZoneInfo(tz); g=sorted(t); once=None
+    for k in g:
+        d=datetime.date.fromisoformat(k); o=datetime.datetime(d.year,d.month,d.day,12,tzinfo=z).utcoffset().total_seconds()/60; f=dk(t[k][2])-o
+        if once and (d-once[0]).days==1 and abs(f-once[1])>20: return False
+        once=(d,f)
+    return True
 def main():
     pl=json.load(open(os.path.join(KOK,"places.json"),encoding="utf-8")); g=geonamescache.GeonamesCache(min_city_population=500)
     by=collections.defaultdict(list); hepsi=sorted(g.get_cities().values(),key=lambda c:-c["population"])
@@ -73,9 +81,11 @@ def main():
         if not var: continue
         kk=tuple(OZEL.get(kod,[kod])); u=U.get(kk) or U.setdefault(kk,Ulke([c for k in kk for c in by[k]]))
         for pid,ad,_ in var:
-            r=esle(u,ad,json.load(open(os.path.join(KOK,"times",f"{pid}.json")))["t"])
+            t=json.load(open(os.path.join(KOK,"times",f"{pid}.json")))["t"]; r=esle(u,ad,t)
             if not r: say["konumu bulunamayan"]+=1; kotu.append(f"{uad}/{ad}"); continue
-            c=u.c[r[0]]; say["adla" if r[1] else "konumla"]+=1; n=baslik(ad); alt=""
+            c=u.c[r[0]]
+            if not saat_uyar(t,c["timezone"]): say["saati uymayan"]+=1; kotu.append(f"{uad}/{ad} saat"); continue
+            say["adla" if r[1] else "konumla"]+=1; n=baslik(ad); alt=""
             if r[1]:
                 if sade(c["name"])==sade(ad): n=c["name"]
                 else: alt=c["name"]
