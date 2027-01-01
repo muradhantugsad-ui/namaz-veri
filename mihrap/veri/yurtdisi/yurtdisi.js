@@ -119,7 +119,7 @@ function ydKur(){ // sel -> YD; yer adını verir
 function ydNot(){
  const e=$("#abn");if(!YD){e.hidden=true}else{
   const s=ydKaynak(),kuz=Math.abs(YD.lat)>44;
-  e.textContent=s==="y"?"Yerel hesap: "+YDM[YD.k][0]+". Ayarlar’dan Diyanet’e geçebilirsin.":s==="d"?"Diyanet takvimi.":"Hesap: bu yerin Diyanet tablosu henüz yok. Birkaç dakika fark olabilir"+(kuz?", yazın imsak ve yatsıda 10 dakikaya çıkabilir.":".");
+  e.textContent=s==="y"?"Yerel hesap: "+YDM[YD.k][0]+". Ayarlar’dan Diyanet’e geçebilirsin.":s==="d"?"Diyanet takvimi.":"Hesap: bu yerin Diyanet tablosu henüz yok. Birkaç dakika fark olabilir"+(kuz?", yazın imsak ve yatsıda 12 dakikaya çıkabilir.":".");
   e.hidden=false}
  const a=$("#ydayar");if(!a)return;const m=YD&&YDM[YD.k];a.hidden=!m;if(!m)return;
  $("#ydhs").value=ydPref(YD.k);$("#ydik").hidden=!(YD.k==="IN"&&ydYerel());$("#ydas").value=String(ydAsr());
