@@ -1,0 +1,53 @@
+name: Diyanet yurt dışı vakitleri
+
+# Veri "dunya" dalına yazılır; main dalı ve Türkiye robotu etkilenmez.
+on:
+  workflow_dispatch:
+    inputs:
+      ulkeler:
+        description: "Yalnız bu ülkeler (virgülle, örnek: MISIR,BANGLADES). Boşsa hepsi"
+        default: ""
+      adet:
+        description: "En çok kaç yer"
+        default: "2000"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dunya-vakitleri
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            fetch_site.py
+            fetch_dunya.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: dunya
+          path: veri
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Yurt dışı verisini çek
+        env:
+          OUT_DIR: veri
+          DELAY: "1.5"
+          ULKELER: ${{ github.event.inputs.ulkeler }}
+          GECELIK: ${{ github.event.inputs.adet }}
+        run: python fetch_dunya.py
+      - name: Değişiklik varsa kaydet
+        if: always()
+        working-directory: veri
+        run: |
+          git config user.name "vakit-robotu"
+          git config user.email "vakit-robotu@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -q -m "Yurt dışı vakitleri güncellendi"
+          git push
