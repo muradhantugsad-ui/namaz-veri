@@ -29,6 +29,8 @@ jobs:
           sparse-checkout: |
             fetch_site.py
             fetch_dunya.py
+            dunya_eslestir.py
+            dunya_ulke.json
           sparse-checkout-cone-mode: false
       - uses: actions/checkout@v4
         with:
@@ -44,6 +46,14 @@ jobs:
           ULKELER: ${{ github.event.inputs.ulkeler }}
           GECELIK: ${{ github.event.inputs.adet }}
         run: python fetch_dunya.py
+      - name: Yerleri konumlarla eşleştir
+        if: always()
+        continue-on-error: true
+        env:
+          OUT_DIR: veri
+        run: |
+          pip install -q geonamescache==3.0.2 numpy
+          python dunya_eslestir.py
       - name: Değişiklik varsa kaydet
         if: always()
         working-directory: veri
