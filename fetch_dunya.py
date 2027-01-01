@@ -58,7 +58,9 @@ def kalan(cid):
     return (datetime.date.fromisoformat(max(d["t"]))-S.today()).days if d and d.get("t") else -1
 def main():
     pl=yerler(); hepsi=[(c[0],c[2]) for u in pl["ulkeler"] if not YALNIZ or sade(u[1]) in YALNIZ for c in u[2]]
-    todo=[x for x in hepsi if kalan(x[0])<EN_AZ_GUN][:GECELIK]; ok=ust=0
+    # her ülkeden iki örnek önce iner: hesabın o ülkede Diyanet'e uyduğu bunlarla denetlenir
+    ornek=[x for u in pl["ulkeler"] if u[2] and (not YALNIZ or sade(u[1]) in YALNIZ) for c in [u[2][0],u[2][len(u[2])//2]] for x in [(c[0],c[2])]]
+    todo=[x for x in dict.fromkeys(ornek+hepsi) if kalan(x[0])<EN_AZ_GUN][:GECELIK]; ok=ust=0
     S.P(f"Toplam {len(hepsi)} yer, bu gece {len(todo)}")
     for cid,url in todo:
         if time.time()-T0>DAKIKA*60: S.P("Süre doldu, kalanı sonraki gece"); break
