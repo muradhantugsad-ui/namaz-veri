@@ -1,0 +1,20 @@
+<!doctype html><meta charset=utf-8><title>deneme</title><style>body{margin:0;background:#444;color:#fff;font:12px sans-serif}div{display:inline-block;vertical-align:top;margin:1px;font-size:10px}iframe{width:var(--w,390px);height:var(--h,800px);border:0;background:#fff;display:block}pre{white-space:pre-wrap;font-size:13px;background:#111;padding:8px}</style><pre id=o hidden></pre><script>
+// ?d=ar,fa&p=ana,kuran&t=dark,light&h=800&olc=1
+const q=new URLSearchParams(location.search),L=k=>(q.get(k)||"").split(",");document.body.style.setProperty("--h",(q.get("h")||800)+"px");document.body.style.setProperty("--w",(q.get("w")||390)+"px");
+const P=(q.get("p")||"ana").split(","),out=document.getElementById("o");
+if(!q.get("olc"))setTimeout(()=>{for(const d of L("d"))for(const t of L("t"))for(const p of P){const e=document.createElement("div");e.ariaHidden="true";e.innerHTML=`${d} ${t} ${p}<iframe src="${q.get("e")?"eski":"test"}.html?d=${d}&t=${t||"dark"}&p=${p}${q.get("x")?"&"+decodeURIComponent(q.get("x")):""}"></iframe>`;document.body.append(e)}},9000);
+else(async()=>{const R=[];const SF=["ana","kesfet","kuran","daha","ayar","bildirim","tema","dil","widget","tesbihat","oruc","hakkinda","gizlilik","manevi","dua","kible","okuma","ramazan","rapor","takip","zikir","esma","kart","zekat","takvim","hatim","imler","yer"];
+ for(const d of L("d")){const f=document.createElement("iframe");f.style.height="800px";f.src=(q.get("e")?"eski":"test")+".html?d="+d+"&t=dark"+(q.get("f")?"&f="+q.get("f"):"");document.body.append(f);await new Promise(r=>f.onload=r);await new Promise(r=>setTimeout(r,900));const w=f.contentWindow,D=w.document;
+  const st=D.createElement("style");st.textContent="*{animation:none!important;transition:none!important}";D.head.append(st);
+  for(const p of SF){w.eval(p==="yer"?"yerAc()":`go("${p}")`);await new Promise(r=>setTimeout(r,120));const k=D.querySelector(p==="yer"?"#yer":"#t-"+p);if(!k){R.push(d+" "+p+" YOK");continue}
+   const bad=new Set();if(D.documentElement.scrollWidth>391)bad.add("SAYFA "+D.documentElement.scrollWidth);
+   for(const e of [...k.querySelectorAll("*"),...D.querySelectorAll("nav *")]){const c=w.getComputedStyle(e);if(c.display==="none"||e.closest("svg,select,.car,.zch,.scn,.hero .scn,.lcd,.dflip"))continue;const r=e.getBoundingClientRect();if(!r.width||!e.textContent.trim())continue;const own=[...e.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim());if(!own)continue;
+    const ad=(e.id?"#"+e.id:e.tagName.toLowerCase()+"."+e.className)+" «"+e.textContent.trim().slice(0,36)+"»";
+    if(r.left<-1||r.right>391)bad.add("dışarı "+ad+" "+Math.round(r.left)+"-"+Math.round(r.right));
+    if(e.scrollWidth>e.clientWidth+2&&c.display!=="inline")bad.add((c.textOverflow==="ellipsis"?"kısaltılan ":"taşan ")+ad+" "+e.scrollWidth+">"+e.clientWidth);
+    const o=e.closest("button,.pt2,.tile,.glass,.row,td,th");if(o&&o!==e){const q=o.getBoundingClientRect();if(r.right>q.right+2||r.left<q.left-2)bad.add("kutudan taşan "+ad)}
+    if(e.matches("nav button,.pt2 span,.tabs button,.seg button,.tile,.gb")){const g=D.createRange();g.selectNodeContents(e);const lh=parseFloat(c.lineHeight)||parseFloat(c.fontSize)*1.4;const tn=[...e.childNodes].find(n=>n.nodeType===3&&n.nodeValue.trim());g.selectNode(tn);if(g.getBoundingClientRect().height>lh*1.6)bad.add("iki satır "+ad)}}
+   if(p==="yer")w.eval("yerKapat()");if(bad.size)R.push(d+" "+p+"\n   "+[...bad].slice(0,14).join("\n   "))}
+  R.push(d+" eksik: "+Object.keys(w.__EKS||{}).join(" | "));f.remove()}
+ out.hidden=false;out.textContent=R.join("\n")+"\nBİTTİ"})();
+</script>
