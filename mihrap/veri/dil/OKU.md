@@ -8,3 +8,4 @@ Uygulama sekiz dilde açılır: Türkçe (koddaki hâli) ve en, id, ur, bn, ar, 
 - Türkçe bir yazı değişirse çevirisi kendiliğinden düşer ve o dilde Türkçe görünür. Yeni yazı `ui.json` dosyalarına ve paketlere de eklenmelidir.
 - Mealler `meal/<dil>.json`, kaynak QuranEnc.com. Metin değiştirilmez, kaynak ve sürüm uygulamada yazar. Arapçada meal yoktur.
 - Türkçe dışındaki dillerde namaz rehberi ve Günün Sözü yoktur.
+- Farsçada dinî günler İran'a göredir (`LP.ir`, `IRN()`): Mevlid 17 Rebiülevvel, 27 Recep bi'set günü, Kadir geceleri 19, 21 ve 23, Aşure orucu önerilmez, teravih hatırlatması kapalı başlar. Seçilen yer Afganistan, Tacikistan ya da Özbekistan ise genel hâli kalır.
