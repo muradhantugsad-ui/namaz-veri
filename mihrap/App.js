@@ -22,7 +22,7 @@ Notifications.setNotificationHandler({
 
 // Sayfaya verilen kodlar: titreşim ve paylaşma telefonun kendi araçlarına gider
 const INJECT = `(function(){
-  window.__APP=1;
+  window.__APP=1;window.__EZ=${Platform.OS === 'android' ? 1 : 0};
   var RN=window.ReactNativeWebView;
   function post(m){RN.postMessage(JSON.stringify(m))}
   navigator.vibrate=function(p){post({type:'vib',p:p});return true};
@@ -42,11 +42,16 @@ const INJECT = `(function(){
   };
 })();true;`;
 
+// Ezan sesi seçilen vakitler: bildirimin sesi ezanın kendisi. Ses tuşu, bildirimi kaydırmak ya da dokunmak susturur.
+// Android'de kanalın sesi sonradan değişmez: kayıt değişirse kanal adı da değişmeli. iPhone 30 saniyeden uzun sesi çalmaz, orada seçenek gizlidir.
+const EZAN = { fajr: { kanal: 'ezansabah1', ses: 'ezan_sabah.mp3', ad: () => T('Sabah ezanı (sessizde de çalar)') } };
+const ezanOf = (j) => (Platform.OS === 'android' && j.snd === 1 && EZAN[j.ez]) || null;
+
 // Bildirimleri sırayla kur (üst üste binmesin)
 const TEST_ID = 'test';
 let chain = Promise.resolve();
 const schedule = (jobs) => { chain = chain.then(() => doSchedule(jobs)).then(() => setupTiming(jobs)).catch(() => {}); return chain; };
-async function ensureChannel() {
+async function ensureChannel(jobs) {
   if (Platform.OS !== 'android') return;
   // Beş vakit: alarm sesi olarak çalar, telefon sessizde ya da titreşimdeyken de duyulur
   await Notifications.setNotificationChannelAsync('vakitalarm1', {
@@ -75,6 +80,18 @@ async function ensureChannel() {
     enableVibrate: false,
     lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
   });
+  // Ezan kanalı yalnız ezan seçilince açılır
+  for (const e of new Set((jobs || []).map(ezanOf).filter(Boolean))) {
+    await Notifications.setNotificationChannelAsync(e.kanal, {
+      name: e.ad(),
+      importance: Notifications.AndroidImportance.MAX,
+      sound: e.ses,
+      vibrationPattern: [0, 400, 200, 400],
+      audioAttributes: { usage: Notifications.AndroidAudioUsage.ALARM, contentType: Notifications.AndroidAudioContentType.SONIFICATION },
+      lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
+      enableVibrate: true,
+    });
+  }
 }
 
 // İzinler sırayla istenir: Android aynı anda iki izin penceresi açamaz, ikincisi reddedilmiş sayılır
@@ -122,7 +139,7 @@ const known = new Map(); // bu açılışta kurulan bildirimler: id -> içerik
 async function doSchedule(jobs) {
   // Yer seçilmediyse liste boş gelir: izin sorma, varsa eski yerin bildirimlerini kaldır
   if (jobs && jobs.length && !(await canNotify())) return;
-  await ensureChannel();
+  await ensureChannel(jobs);
   // Hepsini silip baştan kurma: uygulama o sırada kapanırsa bildirimler kaybolur. Sadece değişeni güncelle.
   const now = Date.now();
   // Android bir uygulamaya en çok 500 alarm verir, sayfa 400'ü aşmaz. iPhone 64 bildirim tutar.
@@ -140,14 +157,15 @@ async function doSchedule(jobs) {
     await Notifications.cancelScheduledNotificationAsync(n.identifier).catch(() => {});
   }
   for (const j of list) {
-    const sig = j.at + '|' + j.snd + '|' + j.title + '|' + j.body;
+    const ez = ezanOf(j);
+    const sig = j.at + '|' + j.snd + '|' + (ez ? j.ez : '') + '|' + j.title + '|' + j.body;
     if (known.get(j.id) === sig) continue;
     const quiet = j.snd === 0;
     try {
       await Notifications.scheduleNotificationAsync({
         identifier: j.id,
-        content: { title: j.title, body: j.body, sound: quiet ? false : 'vakit.wav' },
-        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(j.at), channelId: quiet ? 'sessiz1' : j.snd === 1 ? 'vakitalarm1' : 'vakit3' },
+        content: { title: j.title, body: j.body, sound: quiet ? false : ez ? ez.ses : 'vakit.wav' },
+        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(j.at), channelId: ez ? ez.kanal : quiet ? 'sessiz1' : j.snd === 1 ? 'vakitalarm1' : 'vakit3' },
       });
       known.set(j.id, sig);
     } catch (x) {}
@@ -273,6 +291,12 @@ function Shell() {
     else if (m.type === 'lang') { setDil(await dilYaz(m.k)); setWk((n) => n + 1); }
     else if (m.type === 'not') {
       if (web.current) web.current.injectJavaScript('window.__not&&window.__not(' + Number(m.no) + ',' + JSON.stringify(dipnot(Number(m.no))).replace(/\u2028|\u2029/g, ' ') + ');true;');
+    }
+    else if (m.type === 'ezan') {
+      // Ayarlardaki "Dinle": dosya uygulamanın içinden okunur, yalnız istenince
+      let b = '';
+      try { if (EZAN[m.k]) b = await FileSystem.readAsStringAsync(EZAN[m.k].ses.replace(/\.\w+$/, ''), { encoding: 'base64' }); } catch (x) {}
+      if (web.current) web.current.injectJavaScript('window.__ezan&&window.__ezan(' + JSON.stringify(String(m.k)) + ',"' + b + '");true;');
     }
     else if (m.type === 'bg') { if (m.bg) setBg(m.bg); }
     else if (m.type === 'vib') { try { Vibration.vibrate(m.p || 15); } catch (x) {} }

@@ -575,5 +575,9 @@
  "Kapat": "إغلاق",
  "Notun…": "ملاحظتك…",
  "▶ Buradan dinle": "▶ استماع من هنا",
- "Ana Sayfa": "الرئيسية"
+ "Ana Sayfa": "الرئيسية",
+ "Sabah için “Ezan” seçersen vakit girince ezanın tamamı okunur, yaklaşık 5 dakika. Telefon sessizdeyken de alarm sesiyle okunur. Susturmak için ses tuşuna bas ya da bildirimi kaydır.": "عند اختيار «الأذان» لصلاة الفجر يُشغَّل الأذان كاملًا مع دخول الوقت، نحو 5 دقائق، حتى لو كان الهاتف صامتًا (بمستوى صوت المنبّه). لإيقافه يُرجى الضغط على أحد زرَّي مستوى الصوت أو تمرير الإشعار لإزالته.",
+ "■ Durdur": "■ إيقاف",
+ "Ezan açılamadı, yeniden dene.": "تعذّر تشغيل الأذان. يُرجى المحاولة مرة أخرى.",
+ "Ezanı susturmak için ses tuşuna bas.": "لإيقاف الأذان يُرجى الضغط على أحد زرَّي مستوى الصوت."
 }

@@ -575,5 +575,9 @@
  "Kapat": "Close",
  "Notun…": "Your note…",
  "▶ Buradan dinle": "▶ Listen from here",
- "Ana Sayfa": "Home"
+ "Ana Sayfa": "Home",
+ "Sabah için “Ezan” seçersen vakit girince ezanın tamamı okunur, yaklaşık 5 dakika. Telefon sessizdeyken de alarm sesiyle okunur. Susturmak için ses tuşuna bas ya da bildirimi kaydır.": "With “Adhan” for Fajr, the full adhan plays when the prayer time begins, about 5 minutes. It plays even when your phone is on silent, at the alarm volume. To stop it, press a volume button or swipe the notification away.",
+ "■ Durdur": "■ Stop",
+ "Ezan açılamadı, yeniden dene.": "The adhan could not be played. Try again.",
+ "Ezanı susturmak için ses tuşuna bas.": "Press a volume button to stop the adhan."
 }

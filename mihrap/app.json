@@ -49,7 +49,8 @@
           "icon": "./assets/notif.png",
           "color": "#D4AF37",
           "sounds": [
-            "./assets/sounds/vakit.wav"
+            "./assets/sounds/vakit.wav",
+            "./assets/sounds/ezan_sabah.mp3"
           ]
         }
       ],

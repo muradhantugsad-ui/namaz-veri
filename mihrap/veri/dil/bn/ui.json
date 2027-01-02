@@ -575,5 +575,9 @@
  "Kapat": "বন্ধ করুন",
  "Notun…": "আপনার নোট…",
  "▶ Buradan dinle": "▶ এখান থেকে শুনুন",
- "Ana Sayfa": "হোম"
+ "Ana Sayfa": "হোম",
+ "Sabah için “Ezan” seçersen vakit girince ezanın tamamı okunur, yaklaşık 5 dakika. Telefon sessizdeyken de alarm sesiyle okunur. Susturmak için ses tuşuna bas ya da bildirimi kaydır.": "ফজরের জন্য “আজান” বেছে নিলে ওয়াক্ত শুরু হতেই পুরো আজান বাজবে, প্রায় 5 মিনিট। ফোন সাইলেন্ট থাকলেও বাজবে (অ্যালার্মের ভলিউমে)। থামাতে ভলিউম বোতাম চাপুন বা নোটিফিকেশনটি সরিয়ে দিন।",
+ "■ Durdur": "■ থামান",
+ "Ezan açılamadı, yeniden dene.": "আজান চালানো যায়নি। আবার চেষ্টা করুন।",
+ "Ezanı susturmak için ses tuşuna bas.": "আজান থামাতে ভলিউম বোতাম চাপুন।"
 }

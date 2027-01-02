@@ -32,7 +32,8 @@ module.exports={
   "Yeniden başlaması için uygulamayı aç.": "Open the app to start them again.",
   "Konum izni kapalı": "Location permission is off",
   "Konumunu kullanmak için açılan sayfada İzinler > Konum’u aç. İstersen şehrini listeden de seçebilirsin.": "To use your location, turn on Permissions > Location on the page that opens. You can also choose your city from the list.",
-  "Şehir seçeceğim": "Choose a city"
+  "Şehir seçeceğim": "Choose a city",
+  "Sabah ezanı (sessizde de çalar)": "Fajr adhan (plays even on silent)"
  },
  "id": {
   "Namaz vakitleri (sessizde de çalar)": "Waktu salat (tetap berbunyi saat senyap)",
@@ -66,7 +67,8 @@ module.exports={
   "Yeniden başlaması için uygulamayı aç.": "Buka aplikasi untuk mengaktifkannya lagi.",
   "Konum izni kapalı": "Izin lokasi nonaktif",
   "Konumunu kullanmak için açılan sayfada İzinler > Konum’u aç. İstersen şehrini listeden de seçebilirsin.": "Untuk memakai lokasi Anda, aktifkan Izin > Lokasi di halaman yang terbuka. Anda juga bisa memilih kota dari daftar.",
-  "Şehir seçeceğim": "Pilih kota"
+  "Şehir seçeceğim": "Pilih kota",
+  "Sabah ezanı (sessizde de çalar)": "Azan Subuh (tetap berbunyi saat senyap)"
  },
  "ur": {
   "Namaz vakitleri (sessizde de çalar)": "نماز کے اوقات (سائلنٹ پر بھی آواز)",
@@ -100,7 +102,8 @@ module.exports={
   "Yeniden başlaması için uygulamayı aç.": "دوبارہ شروع کرنے کے لیے ایپ کھولیں۔",
   "Konum izni kapalı": "لوکیشن کی اجازت بند ہے",
   "Konumunu kullanmak için açılan sayfada İzinler > Konum’u aç. İstersen şehrini listeden de seçebilirsin.": "اپنی لوکیشن استعمال کرنے کے لیے کھلنے والے صفحے پر اجازتیں > لوکیشن آن کریں۔ آپ فہرست سے اپنا شہر بھی چن سکتے ہیں۔",
-  "Şehir seçeceğim": "شہر چنیں"
+  "Şehir seçeceğim": "شہر چنیں",
+  "Sabah ezanı (sessizde de çalar)": "اذانِ فجر (سائلنٹ پر بھی آواز)"
  },
  "bn": {
   "Namaz vakitleri (sessizde de çalar)": "নামাজের সময় (সাইলেন্টেও বাজে)",
@@ -134,7 +137,8 @@ module.exports={
   "Yeniden başlaması için uygulamayı aç.": "আবার চালু করতে অ্যাপটি খুলুন।",
   "Konum izni kapalı": "লোকেশনের অনুমতি বন্ধ",
   "Konumunu kullanmak için açılan sayfada İzinler > Konum’u aç. İstersen şehrini listeden de seçebilirsin.": "আপনার লোকেশন ব্যবহার করতে যে পাতা খুলবে সেখানে অনুমতি > লোকেশন চালু করুন। তালিকা থেকেও শহর বেছে নিতে পারেন।",
-  "Şehir seçeceğim": "শহর বেছে নিন"
+  "Şehir seçeceğim": "শহর বেছে নিন",
+  "Sabah ezanı (sessizde de çalar)": "ফজরের আজান (সাইলেন্টেও বাজে)"
  },
  "ar": {
   "Namaz vakitleri (sessizde de çalar)": "مواقيت الصلاة (بصوت حتى على الوضع الصامت)",
@@ -168,7 +172,8 @@ module.exports={
   "Yeniden başlaması için uygulamayı aç.": "لتعود الإشعارات، يُرجى فتح التطبيق.",
   "Konum izni kapalı": "إذن الموقع مغلق",
   "Konumunu kullanmak için açılan sayfada İzinler > Konum’u aç. İstersen şehrini listeden de seçebilirsin.": "لاستخدام موقعك، يُرجى تفعيل الأذونات > الموقع في الصفحة التي ستُفتح. ويمكنك أيضًا اختيار مدينتك من القائمة.",
-  "Şehir seçeceğim": "اختيار المدينة"
+  "Şehir seçeceğim": "اختيار المدينة",
+  "Sabah ezanı (sessizde de çalar)": "أذان الفجر (بصوت حتى على الوضع الصامت)"
  },
  "fa": {
   "Namaz vakitleri (sessizde de çalar)": "وقت نماز (حتی در حالت بی‌صدا)",
@@ -202,7 +207,8 @@ module.exports={
   "Yeniden başlaması için uygulamayı aç.": "برای شروع دوباره، برنامه را باز کنید.",
   "Konum izni kapalı": "دسترسی به مکان خاموش است",
   "Konumunu kullanmak için açılan sayfada İzinler > Konum’u aç. İstersen şehrini listeden de seçebilirsin.": "برای استفاده از مکان خود، در صفحه‌ای که باز می‌شود مجوزها > مکان را روشن کنید. می‌توانید شهر خود را از فهرست هم انتخاب کنید.",
-  "Şehir seçeceğim": "انتخاب شهر"
+  "Şehir seçeceğim": "انتخاب شهر",
+  "Sabah ezanı (sessizde de çalar)": "اذان صبح (حتی در حالت بی‌صدا)"
  },
  "ha": {
   "Namaz vakitleri (sessizde de çalar)": "Lokutan salla (suna ƙara ko da waya tana kan shiru)",
@@ -236,6 +242,7 @@ module.exports={
   "Yeniden başlaması için uygulamayı aç.": "Ku buɗe app ɗin don ta sake farawa.",
   "Konum izni kapalı": "An kashe izinin wuri",
   "Konumunu kullanmak için açılan sayfada İzinler > Konum’u aç. İstersen şehrini listeden de seçebilirsin.": "Don amfani da inda kuke, ku kunna Permissions > Location a shafin da zai buɗe. Kuna kuma iya zaɓar gari daga jerin.",
-  "Şehir seçeceğim": "Zaɓi gari"
+  "Şehir seçeceğim": "Zaɓi gari",
+  "Sabah ezanı (sessizde de çalar)": "Kiran sallar Asuba (yana ƙara ko da waya tana kan shiru)"
  }
 };
