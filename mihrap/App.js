@@ -1,6 +1,6 @@
 // Muslim Plus: Namaz, Kur'an, Kıble
 // Arayüz: assets/salat-web.js (son Mihrap/Muslim Plus sayfası). Telefon tarafı: bildirim, konum, paylaşma, geri tuşu.
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, View, BackHandler, Linking, Platform, StatusBar, Vibration, Share, AppState, Animated, Image, Text, ActivityIndicator, StyleSheet } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,11 +10,9 @@ import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 import { saveAndRefresh } from './widgets/handler';
 import { requestPinWidget } from 'react-native-android-widget';
+import { T, dilOku, dilYaz, dipnot, kaynak } from './dil';
 
-const HTML = require('./assets/salat-web.js');
 const BASE = 'https://salat.local/';
-// Kaynak her çizimde aynı nesne olmalı: yeni nesne sayfayı yeniden yükler ve anasayfaya atar
-const SOURCE = { html: HTML, baseUrl: BASE };
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -52,7 +50,7 @@ async function ensureChannel() {
   if (Platform.OS !== 'android') return;
   // Beş vakit: alarm sesi olarak çalar, telefon sessizde ya da titreşimdeyken de duyulur
   await Notifications.setNotificationChannelAsync('vakitalarm1', {
-    name: 'Namaz vakitleri (sessizde de çalar)',
+    name: T('Namaz vakitleri (sessizde de çalar)'),
     importance: Notifications.AndroidImportance.MAX,
     sound: 'vakit.wav',
     vibrationPattern: [0, 400, 200, 400],
@@ -62,7 +60,7 @@ async function ensureChannel() {
   });
   // Diğerleri: telefonun ses moduna uyar, titreşim modunda titrer
   await Notifications.setNotificationChannelAsync('vakit3', {
-    name: 'Diğer bildirimler',
+    name: T('Diğer bildirimler'),
     importance: Notifications.AndroidImportance.MAX,
     sound: 'vakit.wav',
     vibrationPattern: [0, 400, 200, 400],
@@ -71,7 +69,7 @@ async function ensureChannel() {
     enableVibrate: true,
   });
   await Notifications.setNotificationChannelAsync('sessiz1', {
-    name: 'Sessiz vakitler',
+    name: T('Sessiz vakitler'),
     importance: Notifications.AndroidImportance.DEFAULT,
     sound: null,
     enableVibrate: false,
@@ -90,8 +88,8 @@ async function readLocation(sor) {
     p = await Location.requestForegroundPermissionsAsync();
     if (p.status !== 'granted' && !once && !p.canAskAgain) {
       // Telefon artık pencere göstermiyor: izin yalnız ayarlardan açılır
-      Alert.alert('Konum izni kapalı', 'Konumunu kullanmak için açılan sayfada İzinler > Konum’u aç. İstersen şehrini listeden de seçebilirsin.',
-        [{ text: 'Şehir seçeceğim' }, { text: 'Ayarları aç', onPress: () => Linking.openSettings().catch(() => {}) }]);
+      Alert.alert(T('Konum izni kapalı'), T('Konumunu kullanmak için açılan sayfada İzinler > Konum’u aç. İstersen şehrini listeden de seçebilirsin.'),
+        [{ text: T('Şehir seçeceğim') }, { text: T('Ayarları aç'), onPress: () => Linking.openSettings().catch(() => {}) }]);
     }
   }
   if (p.status !== 'granted') return { ok: 0, why: 'izin' };
@@ -132,7 +130,7 @@ async function doSchedule(jobs) {
   const list = all.slice(0, Platform.OS === 'ios' ? 60 : 420);
   if (Platform.OS === 'ios' && all.length > list.length) {
     const last = list[list.length - 1];
-    list[list.length - 1] = { id: 'son3', at: last.at, title: 'Vakit bildirimleri durdu', body: 'Yeniden başlaması için uygulamayı aç.' };
+    list[list.length - 1] = { id: 'son3', at: last.at, title: T('Vakit bildirimleri durdu'), body: T('Yeniden başlaması için uygulamayı aç.') };
   }
   const want = new Set(list.map((j) => j.id));
   const cur = await Notifications.getAllScheduledNotificationsAsync().catch(() => []);
@@ -164,7 +162,7 @@ const once = async (name) => {
   return true;
 };
 const ask = (title, body) => new Promise((res) => Alert.alert(title, body,
-  [{ text: 'Sonra', onPress: () => res(false) }, { text: 'Ayarla', onPress: () => res(true) }],
+  [{ text: T('Sonra'), onPress: () => res(false) }, { text: T('Ayarla'), onPress: () => res(true) }],
   { cancelable: true, onDismiss: () => res(false) }));
 async function setupTiming(jobs) {
   if (!jobs || !jobs.length) return;
@@ -173,7 +171,7 @@ async function setupTiming(jobs) {
   try {
     // Android 14+: tam zamanlı alarm izni kapalı gelir, kapalıyken bildirim gecikir
     if (!(await Notifications.getExactAlarmPermissionsAsync()).granted && (await once('exact1'))) {
-      if (await ask('Vakit bildirimi tam zamanında gelsin', 'Açılan sayfada Muslim Plus için izni aç, sonra geri dön.')) {
+      if (await ask(T('Vakit bildirimi tam zamanında gelsin'), T('Açılan sayfada Muslim Plus için izni aç, sonra geri dön.'))) {
         const r = await Notifications.requestExactAlarmPermissionsAsync();
         if (r.granted) { known.clear(); await doSchedule(jobs); }
       }
@@ -183,7 +181,7 @@ async function setupTiming(jobs) {
     // Pil uyarısı sadece bildirimi sık engelleyen markalarda
     const brand = String((Platform.constants && Platform.constants.Manufacturer) || '');
     if (/xiaomi|redmi|poco|huawei|honor|oppo|realme|vivo|oneplus|samsung|tecno|infinix/i.test(brand) && (await once('onb1'))) {
-      if (await ask('Telefon bildirimi engellemesin', 'Açılan sayfada Pil bölümüne gir ve “Kısıtlama yok” seç.')) await Linking.openSettings();
+      if (await ask(T('Telefon bildirimi engellemesin'), T('Açılan sayfada Pil bölümüne gir ve “Kısıtlama yok” seç.'))) await Linking.openSettings();
     }
   } catch (x) {}
 }
@@ -200,6 +198,10 @@ function Shell() {
   const web = useRef(null);
   const [wk, setWk] = useState(0);
   const [bg, setBg] = useState('#04140E');
+  // Dil okunmadan sayfa açılmaz; kaynak aynı nesne kalmalı, yeni nesne sayfayı yeniden yükler ve anasayfaya atar
+  const [dil, setDil] = useState(null);
+  const source = useMemo(() => (dil ? kaynak(dil) : null), [dil]);
+  useEffect(() => { dilOku().then(setDil, () => setDil('tr')); }, []);
   // Açılış ekranı: sayfa hazır olana kadar logo gösterilir, sonra yumuşakça kaybolur
   const [gone, setGone] = useState(false);
   const fade = useRef(new Animated.Value(1)).current;
@@ -245,20 +247,20 @@ function Shell() {
         let st = (await Notifications.getPermissionsAsync()).status;
         if (st !== 'granted') st = (await Notifications.requestPermissionsAsync()).status;
         if (st !== 'granted') {
-          msg = 'Bildirim izni kapalı. Ayarlardan Bildirimler’i aç.';
-          Alert.alert('Bildirim izni kapalı', 'Açılan sayfada Bildirimler’i aç.', [{ text: 'Sonra' }, { text: 'Ayarları aç', onPress: () => Linking.openSettings().catch(() => {}) }]);
+          msg = T('Bildirim izni kapalı. Ayarlardan Bildirimler’i aç.');
+          Alert.alert(T('Bildirim izni kapalı'), T('Açılan sayfada Bildirimler’i aç.'), [{ text: T('Sonra') }, { text: T('Ayarları aç'), onPress: () => Linking.openSettings().catch(() => {}) }]);
         }
         else {
           await ensureChannel();
           await Notifications.scheduleNotificationAsync({
             identifier: TEST_ID,
-            content: { title: 'Muslim Plus test', body: 'Bildirim ve ses çalışıyor.', sound: 'vakit.wav' },
+            content: { title: T('Muslim Plus test'), body: T('Bildirim ve ses çalışıyor.'), sound: 'vakit.wav' },
             trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(Date.now() + 5000), channelId: 'vakitalarm1' },
           });
           const n = (await Notifications.getAllScheduledNotificationsAsync()).length;
-          msg = 'İzin tamam. Test 5 sn sonra gelecek. Planlı bildirim: ' + n + '. Ses çıkmazsa telefonun alarm sesini aç. Bildirim gelmezse pil için “Kısıtlama yok” seç.';
+          msg = T('İzin tamam. Test 5 sn sonra gelecek. Planlı bildirim: {0}. Ses çıkmazsa telefonun alarm sesini aç. Bildirim gelmezse pil için “Kısıtlama yok” seç.', n);
         }
-      } catch (x) { msg = 'Hata: ' + String((x && x.message) || x).slice(0, 120); }
+      } catch (x) { msg = T('Hata: {0}', String((x && x.message) || x).slice(0, 120)); }
       if (web.current) web.current.injectJavaScript('window.__testres&&window.__testres(' + JSON.stringify(msg) + ');true;');
     }
     else if (m.type === 'opensettings') { try { await Linking.openSettings(); } catch (x) {} }
@@ -268,6 +270,10 @@ function Shell() {
       try { if (Platform.OS === 'android') ok = await requestPinWidget({ widgetName: m.name }); } catch (x) {}
       if (web.current) web.current.injectJavaScript('window.__pinres&&window.__pinres(' + JSON.stringify(m.name) + ',' + (ok ? 'true' : 'false') + ');true;');
     }
+    else if (m.type === 'lang') { setDil(await dilYaz(m.k)); setWk((n) => n + 1); }
+    else if (m.type === 'not') {
+      if (web.current) web.current.injectJavaScript('window.__not&&window.__not(' + Number(m.no) + ',' + JSON.stringify(dipnot(Number(m.no))).replace(/\u2028|\u2029/g, ' ') + ');true;');
+    }
     else if (m.type === 'bg') { if (m.bg) setBg(m.bg); }
     else if (m.type === 'vib') { try { Vibration.vibrate(m.p || 15); } catch (x) {} }
     else if (m.type === 'shareText') { try { await Share.share({ message: m.text }); } catch (x) {} }
@@ -275,7 +281,7 @@ function Shell() {
       try {
         const uri = FileSystem.cacheDirectory + (m.name || 'ayet.png');
         await FileSystem.writeAsStringAsync(uri, m.data, { encoding: 'base64' });
-        if (await Sharing.isAvailableAsync()) await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: 'Günün ayeti' });
+        if (await Sharing.isAvailableAsync()) await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: T('Günün ayeti') });
         else await Share.share({ message: m.text || '' });
       } catch (x) { try { await Share.share({ message: m.text || '' }); } catch (y) {} }
     }
@@ -285,13 +291,13 @@ function Shell() {
   return (
     <View style={{ flex: 1, backgroundColor: bg }}>
       <StatusBar barStyle={light ? 'dark-content' : 'light-content'} backgroundColor="transparent" translucent />
-      <WebView
+      {source && <WebView
         key={wk}
         ref={web}
         onRenderProcessGone={() => setWk((n) => n + 1)}
         onContentProcessDidTerminate={() => setWk((n) => n + 1)}
         style={{ flex: 1, backgroundColor: bg }}
-        source={SOURCE}
+        source={source}
         originWhitelist={['*']}
         javaScriptEnabled
         mediaPlaybackRequiresUserAction={false}
@@ -316,12 +322,12 @@ function Shell() {
           return false;
         }}
         onOpenWindow={(e) => Linking.openURL(e.nativeEvent.targetUrl).catch(() => {})}
-      />
+      />}
       {!gone && (
         <Animated.View pointerEvents={gone ? 'none' : 'auto'} style={[StyleSheet.absoluteFill, { backgroundColor: '#04180F', opacity: fade, alignItems: 'center', justifyContent: 'center' }]}>
           <Image source={require('./assets/icon.png')} style={{ width: 120, height: 120, borderRadius: 28 }} />
           <Text style={{ marginTop: 18, fontSize: 30, color: '#E7C36A', letterSpacing: 1 }}>Muslim Plus</Text>
-          <Text style={{ marginTop: 4, fontSize: 12, color: '#9FB5A8', letterSpacing: 3 }}>NAMAZ · KUR'AN · KIBLE</Text>
+          <Text style={{ marginTop: 4, fontSize: 12, color: '#9FB5A8', letterSpacing: /^(ur|bn|ar|fa)$/.test(dil || '') ? 0 : 3 }}>{dil ? T("NAMAZ · KUR'AN · KIBLE") : ' '}</Text>
           <ActivityIndicator color="#E7C36A" style={{ marginTop: 28 }} />
         </Animated.View>
       )}

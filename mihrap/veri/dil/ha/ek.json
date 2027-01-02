@@ -1,0 +1,742 @@
+{
+ "ad": "Hausa",
+ "sura": [
+  "Al-Fatiha",
+  "Al-Baƙara",
+  "Ali Imran",
+  "An-Nisa'i",
+  "Al-Ma'ida",
+  "Al-An'am",
+  "Al-A'raf",
+  "Al-Anfal",
+  "At-Tauba",
+  "Yunus",
+  "Hud",
+  "Yusuf",
+  "Ar-Ra'ad",
+  "Ibrahim",
+  "Al-Hijr",
+  "An-Nahl",
+  "Al-Isra'i",
+  "Al-Kahf",
+  "Maryam",
+  "Ɗaha",
+  "Al-Anbiya'i",
+  "Al-Hajj",
+  "Al-Mu'minun",
+  "An-Nur",
+  "Al-Furƙan",
+  "Ash-Shu'ara",
+  "An-Naml",
+  "Al-Ƙasas",
+  "Al-Ankabut",
+  "Ar-Rum",
+  "Luƙman",
+  "As-Sajda",
+  "Al-Ahzab",
+  "Saba'i",
+  "Faɗir",
+  "Yasin",
+  "As-Saffat",
+  "Sad",
+  "Az-Zumar",
+  "Ghafir",
+  "Fussilat",
+  "Ash-Shura",
+  "Az-Zukhruf",
+  "Ad-Dukhan",
+  "Al-Jasiya",
+  "Al-Ahƙaf",
+  "Muhammad",
+  "Al-Fath",
+  "Al-Hujurat",
+  "Ƙaf",
+  "Az-Zariyat",
+  "Aɗ-Ɗur",
+  "An-Najm",
+  "Al-Ƙamar",
+  "Ar-Rahman",
+  "Al-Waƙi'a",
+  "Al-Hadid",
+  "Al-Mujadala",
+  "Al-Hashr",
+  "Al-Mumtahana",
+  "As-Saff",
+  "Al-Jumu'a",
+  "Al-Munafiƙun",
+  "At-Taghabun",
+  "Aɗ-Ɗalaƙ",
+  "At-Tahrim",
+  "Al-Mulk",
+  "Al-Ƙalam",
+  "Al-Haƙƙa",
+  "Al-Ma'arij",
+  "Nuh",
+  "Al-Jinn",
+  "Al-Muzzammil",
+  "Al-Muddassir",
+  "Al-Ƙiyama",
+  "Al-Insan",
+  "Al-Mursalat",
+  "An-Naba'i",
+  "An-Nazi'at",
+  "Abasa",
+  "At-Takwir",
+  "Al-Infiɗar",
+  "Al-Muɗaffifin",
+  "Al-Inshiƙaƙ",
+  "Al-Buruj",
+  "Aɗ-Ɗariƙ",
+  "Al-A'la",
+  "Al-Ghashiya",
+  "Al-Fajr",
+  "Al-Balad",
+  "Ash-Shams",
+  "Al-Lail",
+  "Ad-Duha",
+  "Ash-Sharh",
+  "At-Tin",
+  "Al-Alaƙ",
+  "Al-Ƙadr",
+  "Al-Bayyina",
+  "Az-Zalzala",
+  "Al-Adiyat",
+  "Al-Ƙari'a",
+  "At-Takasur",
+  "Al-Asr",
+  "Al-Humaza",
+  "Al-Fil",
+  "Ƙuraish",
+  "Al-Ma'un",
+  "Al-Kausar",
+  "Al-Kafirun",
+  "An-Nasr",
+  "Al-Masad",
+  "Al-Ikhlas",
+  "Al-Falaƙ",
+  "An-Nas"
+ ],
+ "esma": [
+  [
+   "Allah",
+   "Ubangiji Ɗaya, Mai sunaye mafi kyau"
+  ],
+  [
+   "Ar-Rahman",
+   "Mai rahama ga dukan halittu"
+  ],
+  [
+   "Ar-Rahim",
+   "Mai jin ƙai, musamman ga muminai"
+  ],
+  [
+   "Al-Malik",
+   "Sarki, Mamallakin komai na gaskiya"
+  ],
+  [
+   "Al-Ƙuddus",
+   "Mai tsarki, wanda ba Shi da wani aibi"
+  ],
+  [
+   "As-Salam",
+   "Wanda aminci yake zuwa daga gare Shi"
+  ],
+  [
+   "Al-Mu'min",
+   "Mai ba da aminci da tsaro"
+  ],
+  [
+   "Al-Muhaimin",
+   "Mai kula da komai"
+  ],
+  [
+   "Al-Aziz",
+   "Mabuwayi"
+  ],
+  [
+   "Al-Jabbar",
+   "Mai tilastawa, wanda nufinSa yake tabbata"
+  ],
+  [
+   "Al-Mutakabbir",
+   "Mafi ɗaukaka a girma"
+  ],
+  [
+   "Al-Khaliƙ",
+   "Mahalicci"
+  ],
+  [
+   "Al-Bari'",
+   "Mai samar da halitta"
+  ],
+  [
+   "Al-Musawwir",
+   "Mai suranta halitta"
+  ],
+  [
+   "Al-Ghaffar",
+   "Mai yawan gafara"
+  ],
+  [
+   "Al-Ƙahhar",
+   "Mai rinjaye a kan komai"
+  ],
+  [
+   "Al-Wahhab",
+   "Mai yawan kyauta"
+  ],
+  [
+   "Ar-Razzaƙ",
+   "Mai azurtawa"
+  ],
+  [
+   "Al-Fattah",
+   "Mai buɗewa"
+  ],
+  [
+   "Al-Alim",
+   "Masanin komai"
+  ],
+  [
+   "Al-Ƙabid",
+   "Mai damƙewa"
+  ],
+  [
+   "Al-Basiɗ",
+   "Mai yalwatawa"
+  ],
+  [
+   "Al-Khafid",
+   "Mai sauke matsayi"
+  ],
+  [
+   "Ar-Rafi'",
+   "Mai ɗaga matsayi"
+  ],
+  [
+   "Al-Mu'izz",
+   "Mai ba da ɗaukaka"
+  ],
+  [
+   "Al-Muzill",
+   "Mai ƙasƙantarwa"
+  ],
+  [
+   "As-Sami'",
+   "Mai jin komai"
+  ],
+  [
+   "Al-Basir",
+   "Mai ganin komai"
+  ],
+  [
+   "Al-Hakam",
+   "Mai hukunci"
+  ],
+  [
+   "Al-Adl",
+   "Mai adalci"
+  ],
+  [
+   "Al-Laɗif",
+   "Mai tausasawa"
+  ],
+  [
+   "Al-Khabir",
+   "Mai cikakken sani"
+  ],
+  [
+   "Al-Halim",
+   "Mai haƙuri"
+  ],
+  [
+   "Al-Azim",
+   "Mai girma"
+  ],
+  [
+   "Al-Ghafur",
+   "Mai gafara"
+  ],
+  [
+   "Ash-Shakur",
+   "Mai godiya, Mai ba da lada mai yawa a kan aiki kaɗan"
+  ],
+  [
+   "Al-Aliyy",
+   "Maɗaukaki"
+  ],
+  [
+   "Al-Kabir",
+   "Mafi girma"
+  ],
+  [
+   "Al-Hafiz",
+   "Mai kiyayewa"
+  ],
+  [
+   "Al-Muƙit",
+   "Mai ba halittu abin rayuwa"
+  ],
+  [
+   "Al-Hasib",
+   "Mai hisabi, kuma Wanda Ya isa"
+  ],
+  [
+   "Al-Jalil",
+   "Mai girma da ɗaukaka"
+  ],
+  [
+   "Al-Karim",
+   "Mai karimci"
+  ],
+  [
+   "Ar-Raƙib",
+   "Mai lura da komai"
+  ],
+  [
+   "Al-Mujib",
+   "Mai amsa addu'a"
+  ],
+  [
+   "Al-Wasi'",
+   "Mayalwaci"
+  ],
+  [
+   "Al-Hakim",
+   "Mai hikima"
+  ],
+  [
+   "Al-Wadud",
+   "Mai yawan ƙauna"
+  ],
+  [
+   "Al-Majid",
+   "Mai cikakkiyar ɗaukaka"
+  ],
+  [
+   "Al-Ba'is",
+   "Mai tayar da matattu"
+  ],
+  [
+   "Ash-Shahid",
+   "Mai shaida a kan komai"
+  ],
+  [
+   "Al-Haƙƙ",
+   "Shi ne Gaskiya"
+  ],
+  [
+   "Al-Wakil",
+   "Wanda kowa yake dogara gare Shi"
+  ],
+  [
+   "Al-Ƙawiyy",
+   "Mai ƙarfi"
+  ],
+  [
+   "Al-Matin",
+   "Mai tabbataccen ƙarfi"
+  ],
+  [
+   "Al-Waliyy",
+   "Majiɓinci"
+  ],
+  [
+   "Al-Hamid",
+   "Wanda ya cancanci yabo"
+  ],
+  [
+   "Al-Muhsi",
+   "Mai ƙididdige komai"
+  ],
+  [
+   "Al-Mubdi'",
+   "Mai fara halitta"
+  ],
+  [
+   "Al-Mu'id",
+   "Mai mayar da halitta"
+  ],
+  [
+   "Al-Muhyi",
+   "Mai rayarwa"
+  ],
+  [
+   "Al-Mumit",
+   "Mai matarwa"
+  ],
+  [
+   "Al-Hayy",
+   "Rayayye har abada"
+  ],
+  [
+   "Al-Ƙayyum",
+   "Mai tsayuwa da komai"
+  ],
+  [
+   "Al-Wajid",
+   "Mai samun duk abin da Ya so"
+  ],
+  [
+   "Al-Majid",
+   "Mai ɗaukaka, Mai yawan bayarwa"
+  ],
+  [
+   "Al-Wahid",
+   "Shi kaɗai, Ɗaya"
+  ],
+  [
+   "As-Samad",
+   "Wanda kowa yake buƙata, Shi kuma ba Ya buƙatar kowa"
+  ],
+  [
+   "Al-Ƙadir",
+   "Mai iko"
+  ],
+  [
+   "Al-Muƙtadir",
+   "Mai cikakken iko"
+  ],
+  [
+   "Al-Muƙaddim",
+   "Mai gabatarwa"
+  ],
+  [
+   "Al-Mu'akhkhir",
+   "Mai jinkirtawa"
+  ],
+  [
+   "Al-Awwal",
+   "Na farko, wanda ba Shi da mafari"
+  ],
+  [
+   "Al-Akhir",
+   "Na ƙarshe, wanda ba Shi da ƙarshe"
+  ],
+  [
+   "Az-Zahir",
+   "Bayyananne"
+  ],
+  [
+   "Al-Baɗin",
+   "Ɓoyayye"
+  ],
+  [
+   "Al-Wali",
+   "Mai tafiyar da komai"
+  ],
+  [
+   "Al-Muta'ali",
+   "Maɗaukaki a kan komai"
+  ],
+  [
+   "Al-Barr",
+   "Mai kyautatawa"
+  ],
+  [
+   "At-Tawwab",
+   "Mai karɓar tuba"
+  ],
+  [
+   "Al-Muntaƙim",
+   "Mai hukunta azzalumai"
+  ],
+  [
+   "Al-Afuww",
+   "Mai yafewa"
+  ],
+  [
+   "Ar-Ra'uf",
+   "Mai yawan tausayi"
+  ],
+  [
+   "Malikul Mulk",
+   "Mamallakin dukan mulki"
+  ],
+  [
+   "Zul-Jalali wal-Ikram",
+   "Ma'abocin girma da karimci"
+  ],
+  [
+   "Al-Muƙsiɗ",
+   "Mai hukunci da daidaito"
+  ],
+  [
+   "Al-Jami'",
+   "Mai tarawa"
+  ],
+  [
+   "Al-Ghaniyy",
+   "Mawadaci, ba Ya buƙatar komai"
+  ],
+  [
+   "Al-Mughni",
+   "Mai wadatarwa"
+  ],
+  [
+   "Al-Mani'",
+   "Mai hanawa"
+  ],
+  [
+   "Ad-Darr",
+   "Wanda Ya halicci cutarwa"
+  ],
+  [
+   "An-Nafi'",
+   "Wanda Ya halicci amfani"
+  ],
+  [
+   "An-Nur",
+   "Haske"
+  ],
+  [
+   "Al-Hadi",
+   "Mai shiryarwa"
+  ],
+  [
+   "Al-Badi'",
+   "Mai ƙirƙirar halitta ba tare da misali ba"
+  ],
+  [
+   "Al-Baƙi",
+   "Mai wanzuwa har abada"
+  ],
+  [
+   "Al-Waris",
+   "Mai gadon komai"
+  ],
+  [
+   "Ar-Rashid",
+   "Mai shiryarwa zuwa hanya madaidaiciya"
+  ],
+  [
+   "As-Sabur",
+   "Mai yawan haƙuri"
+  ]
+ ],
+ "dq": [
+  "Alheri a duniya da lahira",
+  "Nauyi da gafara",
+  "Addu'ar Ibrahim da Isma'il",
+  "Haƙuri da tsayuwa daram",
+  "Tabbatar zuciya a kan shiriya",
+  "Gafarar zunubai",
+  "Zuriya tagari",
+  "Tsayuwa daram",
+  "Addu'ar masu tunani",
+  "Tubar Adamu da Hauwa'u",
+  "Kariya daga azzalumai",
+  "Addu'ar Yusuf",
+  "Domin salla da iyaye",
+  "Domin iyaye",
+  "Addu'ar Ashabul Kahfi",
+  "Addu'ar Musa: a sauƙaƙa mini aikina",
+  "Addu'ar Ayyub",
+  "Addu'ar Yunus",
+  "Neman tsari daga shaiɗanu",
+  "Neman gafara da rahama",
+  "Kariya daga azabar Jahannama",
+  "Domin iyali da ƴaƴa",
+  "Addu'ar godiya",
+  "Musa ya nemi gafara",
+  "Addu'a a lokacin buƙata",
+  "Godiya da ayyukan alheri",
+  "Gafara ga ƴan'uwanmu",
+  "Addu'ar Nuhu"
+ ],
+ "kat": {
+  "gunluk": "Addu'o'in kullum",
+  "sabah": "Addu'ar safe",
+  "aksam": "Addu'ar yamma",
+  "uyku": "Addu'ar barci",
+  "yol": "Addu'ar tafiya",
+  "kuran": "Addu'o'i daga Alƙur'ani",
+  "iftar": "Addu'ar buɗa baki",
+  "dunya": "Domin duniya da lahira",
+  "ilim": "Domin ilimi",
+  "tevekkul": "Dogara ga Allah",
+  "tovbe": "Tuba",
+  "binek": "Lokacin fara tafiya"
+ },
+ "dua": {
+  "yemek": [
+   "Bayan cin abinci",
+   "Alhamdu lillahil-lazi aɗ'amani haza wa razaƙanihi min ghairi haulin minni wa la ƙuwwah.",
+   "Godiya ta tabbata ga Allah, wanda Ya ciyar da ni wannan, kuma Ya azurta ni da shi ba tare da wata dabara ko ƙarfi daga gare ni ba."
+  ],
+  "ev": [
+   "Lokacin fita daga gida",
+   "Bismillahi, tawakkaltu alallahi, la haula wa la ƙuwwata illa billah.",
+   "Da sunan Allah. Na dogara ga Allah. Babu dabara kuma babu ƙarfi sai ga Allah."
+  ],
+  "uyku": [
+   "Kafin barci",
+   "Bismika Allahumma amutu wa ahya.",
+   "Da sunanKa, ya Allah, nake mutuwa kuma nake rayuwa."
+  ],
+  "sabah": [
+   "Da safe",
+   "Allahumma bika asbahna wa bika amsaina wa bika nahya wa bika namutu wa ilaikal masir.",
+   "Ya Allah, da Kai muka wayi gari, kuma da Kai muka kai yamma. Da Kai muke rayuwa, kuma da Kai muke mutuwa, kuma zuwa gare Ka makoma take."
+  ],
+  "aksam": [
+   "Da yamma",
+   "Allahumma bika amsaina wa bika asbahna wa bika nahya wa bika namutu wa ilaikan nushur.",
+   "Ya Allah, da Kai muka kai yamma, kuma da Kai muka wayi gari. Da Kai muke rayuwa, kuma da Kai muke mutuwa, kuma zuwa gare Ka tashi bayan mutuwa yake."
+  ],
+  "iftar": [
+   "Lokacin buɗa baki",
+   "Zahabaz zama'u wabtallatil uruƙu wa sabatal ajru in sha Allah.",
+   "Ƙishirwa ta tafi, jijiyoyi sun jiƙa, kuma lada ya tabbata, in Allah Ya so."
+  ]
+ },
+ "kay": {
+  "tirmizi": "Jami'ut Tirmizi",
+  "ebudavud": "Sunan Abu Dawud",
+  "buhari": "Sahihul Bukhari",
+  "muslim": "Sahihu Muslim"
+ },
+ "tsb": [
+  [
+   "Istigfari",
+   "Astaghfirullah",
+   "Ina neman gafarar Allah."
+  ],
+  [
+   "Addu'ar aminci",
+   "Allahumma antas salamu wa minkas salam, tabarakta zal jalali wal ikram.",
+   "Ya Allah, Kai ne Aminci, kuma daga gare Ka aminci yake. Albarka ta tabbata gare Ka, ya Ma'abocin girma da karimci."
+  ],
+  [
+   "Ayatul Kursiyyu",
+   "Al-Baƙara, aya ta 255",
+   ""
+  ],
+  [
+   "Subhanallah",
+   "Subhanallah",
+   "Tsarki ya tabbata ga Allah."
+  ],
+  [
+   "Alhamdulillah",
+   "Alhamdulillah",
+   "Godiya ta tabbata ga Allah."
+  ],
+  [
+   "Allahu Akbar",
+   "Allahu Akbar",
+   "Allah ne Mafi girma."
+  ],
+  [
+   "Tauhidi",
+   "La ilaha illallahu wahdahu la sharika lah, lahul mulku wa lahul hamdu wa huwa ala kulli shai'in ƙadir.",
+   "Babu abin bautawa sai Allah Shi kaɗai, ba Shi da abokin tarayya. Mulki naSa ne, yabo naSa ne, kuma Shi Mai iko ne a kan komai."
+  ],
+  [
+   "Addu'a",
+   "Ku yi addu'a",
+   "Ku roƙi duk abin da kuke so, sannan ku ce “Amin”."
+  ]
+ ],
+ "ay": [
+  "Janairu",
+  "Fabrairu",
+  "Maris",
+  "Afrilu",
+  "Mayu",
+  "Yuni",
+  "Yuli",
+  "Agusta",
+  "Satumba",
+  "Oktoba",
+  "Nuwamba",
+  "Disamba"
+ ],
+ "ayk": [
+  "Jan",
+  "Fab",
+  "Mar",
+  "Afr",
+  "May",
+  "Yun",
+  "Yul",
+  "Agu",
+  "Sat",
+  "Okt",
+  "Nuw",
+  "Dis"
+ ],
+ "gun": [
+  "Lahadi",
+  "Litinin",
+  "Talata",
+  "Laraba",
+  "Alhamis",
+  "Jumma'a",
+  "Asabar"
+ ],
+ "gunk": [
+  "Lah",
+  "Lit",
+  "Tal",
+  "Lar",
+  "Alh",
+  "Jum",
+  "Asa"
+ ],
+ "tarih": {
+  "tam": "{g}, {d} ga {a}, {y}",
+  "gunlu": "{g}, {d} ga {a}",
+  "kisa": "{d} ga {a}",
+  "yilli": "{d} ga {a}, {y}"
+ },
+ "ara": {
+  "kible": "alƙibla alkibla kibla kamfas compass qibla kaaba ka'aba hanya",
+  "zikir": "zikiri carbi tasbihi tasbih counter dhikr ƙidaya kidaya",
+  "takip": "salla sallah ramuwa rama na yi salla qada bin salloli",
+  "ayar": "sanarwa kiran salla kiran sallah adhan alarm sauti ƙara kara harshe saituna settings notification",
+  "tema": "launi kala duhu haske ja kore shuɗi shudi dark theme",
+  "hatim": "sauka saukar alƙur'ani alkurani khatma shiri karatu sanarwa",
+  "rapor": "lambar yabo mako rahoto a jere badge streak",
+  "ramazan": "azumi buɗa baki buda baki sahur ramadan ramalana iftar suhoor jadawali",
+  "takvim": "idi salla ƙaramar salla karamar babbar arfa ashura hijira maulidi mi'iraji lailatul ƙadari kadari eid kalanda",
+  "kart": "raba hoto katin aya share",
+  "dua": "addu'a addua roƙo roko dua",
+  "widget": "allon farko home screen widget",
+  "tesbihat": "ayatul kursiyyu subhanallah alhamdulillah allahu akbar bayan salla sallah",
+  "oruc": "azumi nafila litinin alhamis ayyamul bid sitta shawwal fasting",
+  "kuran": "alƙur'ani alkurani al'qur'ani quran fassara sura aya karatu",
+  "imler": "alama zaɓaɓɓu zababbu rubutu bookmark"
+ },
+ "app": {
+  "Namaz vakitleri (sessizde de çalar)": "Lokutan salla (suna ƙara ko da waya tana kan shiru)",
+  "Diğer bildirimler": "Sauran sanarwa",
+  "Sessiz vakitler": "Lokutan salla marasa sauti",
+  "Sonra": "Daga baya",
+  "Ayarla": "Saita",
+  "Vakit bildirimi tam zamanında gelsin": "Sanarwar salla ta zo daidai a kan lokaci",
+  "Açılan sayfada Muslim Plus için izni aç, sonra geri dön.": "A shafin da zai buɗe, ku ba Muslim Plus izini, sannan ku dawo.",
+  "Telefon bildirimi engellemesin": "Kada waya ta hana sanarwa zuwa",
+  "Açılan sayfada Pil bölümüne gir ve “Kısıtlama yok” seç.": "A shafin da zai buɗe, ku shiga Battery, ku zaɓi “Unrestricted”.",
+  "Bildirim izni kapalı. Ayarlardan Bildirimler’i aç.": "An kashe sanarwa. Ku kunna Notifications a saitunan waya.",
+  "Bildirim izni kapalı": "An kashe sanarwa",
+  "Açılan sayfada Bildirimler’i aç.": "Ku kunna Notifications a shafin da zai buɗe.",
+  "Ayarları aç": "Buɗe saituna",
+  "Muslim Plus test": "Gwajin Muslim Plus",
+  "Bildirim ve ses çalışıyor.": "Sanarwa da sauti suna aiki.",
+  "İzin tamam. Test 5 sn sonra gelecek. Planlı bildirim: {0}. Ses çıkmazsa telefonun alarm sesini aç. Bildirim gelmezse pil için “Kısıtlama yok” seç.": "An ba da izini. Gwajin zai zo bayan daƙiƙa 5. Sanarwar da aka shirya: {0}. Idan babu sauti, ku ƙara sautin alarm na waya. Idan babu abin da ya zo, ku zaɓi “Unrestricted” a Battery.",
+  "Hata: {0}": "Kuskure: {0}",
+  "Günün ayeti": "Ayar yau",
+  "NAMAZ · KUR'AN · KIBLE": "SALLA · ALƘUR'ANI · ALƘIBLA",
+  "Vakitler için uygulamayı bir kez aç": "Ku buɗe app ɗin sau ɗaya don ganin lokuta",
+  "{0} VAKTİNE": "KAFIN {0}",
+  "kaldı · {0}": "ya rage · {0}",
+  "{0} sa {1} dk": "awa {0} minti {1}",
+  "{0} dk": "minti {0}",
+  "Konumunu namaz vakitlerini ve kıble yönünü hesaplamak için kullanırız.": "Muna amfani da wurin da kuke don lissafa lokutan salla da inda alƙibla take.",
+  "Muslim Plus · Vakitler ve günün ayeti": "Muslim Plus · Lokutan salla da ayar yau",
+  "Namaz vakitleri, kalan süre ve günün ayeti. Rengi uygulamanın temasına uyar.": "Lokutan salla, lokacin da ya rage da ayar yau. Yana bin launin app ɗin."
+ },
+ "hakkinda": "# Muslim Plus: Salla, Alƙur'ani, Alƙibla\nMataki ɗaya kowace rana. Lokutan salla, alƙibla, Alƙur'ani, addu'o'i, carbi, shirin sauka da rubuta salloli, duka a app ɗaya.\nSiga 1.0<br>Mai haɓakawa: Muslim Plus<br>Tuntuɓa: imel ɗin mai haɓakawa a shafin app store\n---\n# Abin da ke ciki\n• Lokutan salla na wurin da kuke, ƙidayar lokaci da sanarwa\n• Kamfas na alƙibla da nuna alƙibla a taswira\n• Alƙur'ani: {KURAN}\n• Addu'o'i, sunayen Allah, carbi da zikirin bayan salla\n• Shirin sauka, rubuta salloli da azumi, shirin ramuwar salla\n• Ayar yau, katin aya da widget na allon farko\n• Jadawalin Ramadan da kalandar ranakun Musulunci\n---\n# Tushen bayanai da lasisi\n<b>Lokutan salla:</b> Hanyar lissafi ta kowace ƙasa a Indonesiya, Pakistan, Indiya, Bangladesh, Najeriya, Masar, Iran, Aljeriya da Sudan. A sauran wurare, bayanan Hukumar Harkokin Addini ta Turkiyya (Diyanet). Idan babu bayanai, ana lissafa lokuta ta hanyar ilimin falaki. Sunayen garuruwa da wurarensu: GeoNames (CC BY 4.0).\n<b>Alƙur'ani:</b> Rubutun Larabci: Noble Qur'an Encyclopedia, ta hanyar quran-json (CC BY-SA 4.0, creativecommons.org/licenses/by-sa/4.0).\n{MEAL}\n<b>Addu'o'i:</b> Kowace addu'a tana nuna inda aka samo ta: Alƙur'ani ko littafin hadisi da lambarsa. An shirya rubutun addu'o'in hadisi da haruffan boko, da ma'anarsu, don wannan app.\n<b>Karatu:</b> Sautin Islamic Network (cdn.islamic.network). Madadinsa: EveryAyah da Quran Foundation. Yana buƙatar intanet.\n<b>Fonts:</b> {YAZI}. SIL Open Font License (OFL).\n<b>Iyakokin gundumomi a Turkiyya:</b> © OpenStreetMap contributors, ODbL (openstreetmap.org/copyright), ta hanyar geoBoundaries.org, an sauƙaƙa su.\n<b>Gyaran kamfas:</b> World Magnetic Model WMM2025 (NOAA/NCEI da BGS).\n---\n# Ya kamata a sani\nWannan app mai zaman kansa ne. Ba app na hukuma ba ne na Diyanet ko na wata hukumar addini.\nLokuta za su iya bambanta da jadawalin yankinku, yawanci da ƴan mintuna. Idan kuna shakka, ku bi masallacinku ko hukumar yankinku.\nAna samun kwanakin Hijira ta hanyar lissafi, kuma za su iya bambanta da kalandar ƙasarku da kwana ɗaya. Game da Ramadan da Idi, ku bi sanarwar hukuma.\nKamfas na alƙibla yana amfani da sensor na wayarku. Ƙarfe, maganaɗisu da murfin waya mai maganaɗisu suna iya sa shi ya yi kuskure. Ku riƙe wayar a kwance, ku juya ta kamar siffar 8 don daidaita ta.\nAddu'o'i da tunatarwa don bayani ne, ba hukuncin addini ba ne. Ku tambayi malamin da kuka yarda da shi.\nApp ɗin kyauta ne. Yana iya nuna talla a nan gaba. Ba a nuna talla a shafin karatun Alƙur'ani.",
+ "gizlilik": "Sabuntawa ta ƙarshe: 1 ga Janairu, 2027<br>Mai alhakin bayanai: Muslim Plus\n# A taƙaice\nBa kwa buɗe account. Ba ma tambayar sunanku, imel ɗinku ko lambar wayarku.\nBa mu da server. Ba ma tattara bayanan da za su nuna ko ku su wane ne, ba ma sayar da su, kuma ba ma raba su.\nBayananku suna zama a na'urarku. Ba a aiko mana da wurin da kuke.\n# Su wane ne mu\nSunan app ɗin shi ne Muslim Plus. Mai alhakin bayanai kuma mai haɓakawa: Muslim Plus.\nTuntuɓa: imel ɗin mai haɓakawa a shafin app store.\n# Bayanan da ake ajiyewa a na'urarku\nA wayarku kawai: wurin da kuka zaɓa, harshe, launin app, girman rubutu da makaranci, saitunan sanarwa, sallolin da kuka rubuta da shirin ramuwar salla, adadin zikiri, shirin sauka, azumin da kuka rubuta, alamomi, rubutunku, inda kuka tsaya a karatu, lambobin yabo da ranakun da kuka buɗe app ɗin.\nWaɗannan bayanai ba sa zuwa wurinmu. Kuna iya goge su duka a Saituna &gt; Goge bayanaina. Cire app ɗin ma yana goge su.\nWidget na allon farko yana ajiye lokuta da aya a wayarku. Ba ya aika komai zuwa wani wuri.\n# Izini\nWuri (ba dole ba): ana amfani da shi don lokutan salla da inda alƙibla take. Ana yin lissafin a na'urarku. Wurin da aka samu na ƙarshe ana ajiye shi a wayarku kawai. Idan kun zaɓi “Yi amfani da inda nake”, ana sabunta shi yayin da app ɗin yake a buɗe, ba a taɓa sabunta shi a bayan fage (background) ba. Idan babu izini, za ku zaɓi gari da kanku. Kuna iya kashe izinin a kowane lokaci a saitunan wayarku.\nSanarwa (ba dole ba): don tunatarwar salla da ayar yau. Ana shirya ta a wayarku. Idan kun kashe ta, app ɗin yana ci gaba da aiki amma sanarwa ba za ta zo ba.\nAlarm na daidai lokaci: don sanarwa ta zo a kan lokaci. Ba a amfani da shi don wani abu dabam.\nGirgiza: carbi da sanarwa suna amfani da ita.\nBa ma shiga kyamararku, makirufo, lambobin waya (contacts), saƙonni, ma'ajiya ko hotuna.\n# Inda app ɗin yake haɗuwa\nApp ɗin yana haɗuwa da servers da aka lissafa a ƙasa. Suna iya ganin IP address da nau'in na'urar da ta aika buƙata. Ba sa samun ainihin wurin da kuke, kuma ba sa samun bayanin ko ku su wane ne.\nGitHub (raw.githubusercontent.com): ana sauke fayilolin lokutan salla. Ana neman code na garin ko gundumar da kuke ciki da lambar babban yankin da kuke ciki kawai.\nIslamic Network (cdn.islamic.network): ana amfani da shi don sautin Alƙur'ani. Ana neman ayar da kuke saurare kawai.\nIdan sautin bai buɗe ba, ana gwada EveryAyah (everyayah.com) sannan Quran Foundation (verses.quran.foundation). Su ma ana neman wannan ayar kawai daga gare su.\nWaɗannan ayyuka suna da nasu ka'idojin kare sirri. Servers ɗinsu suna iya kasancewa a wasu ƙasashe.\n# Links da suke buɗewa a wajen app ɗin\n“Masallatai na kusa” yana buɗe Google Maps, “Ka'aba kai tsaye” yana buɗe YouTube, maɓallin ba da maki kuma yana buɗe Google Play. Suna aiki a wajen app ɗin bisa dokokin waɗannan kamfanoni.\nIdan kun danna “Masallatai na kusa”, ana ba Google wurin da kuke don yin neman. Idan ba ku danna ba, ba a aika komai.\n# Rabawa\nIdan kuka raba katin aya ko rubutu, menu na rabawa na wayarku zai buɗe. Abin da kuka raba yana zuwa app ɗin da kuka zaɓa kawai. Ba ma ganinsa.\n# Talla\nApp ɗin kyauta ne kuma yana iya nuna tallan Google AdMob a nan gaba.\nIdan ana nuna talla, Google yana iya sarrafa advertising ID, wurin da kuke a ƙiyasce daga IP address da bayanan na'ura. Ba a tsara talla musamman domin ku. Ba a nuna talla a shafin karatun Alƙur'ani.\nKuna iya sake saita advertising ID ɗinku ko ku goge shi a Android Settings &gt; Google &gt; Ads. Ƙarin bayani: policies.google.com/technologies/ads\nIdan za a ƙara talla, za a fara sabunta waɗannan ka'idoji.\n# Nazari, cookies da bibiya\nBa ma amfani da kayan nazari (analytics), rahoton matsala (crash reports), code na bibiya (tracking) ko cookies. Ba ma bibiyar ku daga wannan app zuwa wani.\n# Yara\nApp ɗin na masu shekaru 13 zuwa sama ne. Ba ma tattara bayanan yara da gangan. Tun da ba mu da server, ba mu riƙe da wani bayani.\n# Ajiye bayanai da goge su\nAna ajiye bayananku a na'urarku kawai. Don goge su, ku yi amfani da Saituna &gt; Goge bayanaina ko ku cire app ɗin.\nIdan backup na waya yana kunne, Google yana iya saka bayanan app a backup ɗinku. Wannan aikin Google ne, ba za mu iya shiga ba.\n# Haƙƙoƙinku\nKuna da haƙƙin tambaya ko ana sarrafa bayananku na kanku (personal data), samun ƙarin bayani, sa a gyara ko a goge bayanai, da nuna rashin yarda, kamar yadda dokar ƙasarku ta tanada.\nTun da ba ma ajiye bayananku na kanku a server namu, ku kuke gyara su da goge su a na'urarku. Game da wani abu dabam, ku rubuta zuwa imel ɗin mai haɓakawa. Kuna kuma iya kai ƙara ga hukumar kare bayanai ta ƙasarku.\n# Tsaro\nDuk haɗin intanet yana amfani da HTTPS. Ana ajiye bayananku a ma'ajiyar app ɗin kansa, daban da sauran apps.\n# Canje-canje\nIdan waɗannan ka'idoji suka canja, ana wallafa su a wannan shafi da sabon kwanan wata. Muna kuma sanar da ku a cikin app ɗin game da muhimman canje-canje."
+}
